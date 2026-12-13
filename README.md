@@ -1,6 +1,12 @@
 # Curso Completo de Redes de Computadores
 
-Site do curso (React + TypeScript + Vite): estrutura dos 16 módulos, aulas do módulo em curso, avaliações, laboratórios e progresso do aluno, em português europeu.
+Site do curso (React + TypeScript + Vite), em português europeu e pensado primeiro para telemóvel:
+
+- **Progresso:** anel de progresso, mapa dos 16 módulos, aulas do módulo em curso e avaliações face ao objetivo de 80%.
+- **Módulos:** explicação clara de cada módulo, analogia, conceitos-chave e ligações para estudar.
+- **Fluxogramas dinâmicos:** camadas OSI, encapsulamento, decisão local/gateway, DHCP (DORA) e diagnóstico por camadas.
+- **Praticar:** exercícios de treino com dicas progressivas e explicação após cada resposta.
+- **Flashcards:** cartões para memorização, com progresso guardado no dispositivo.
 
 ## Desenvolvimento
 
@@ -17,7 +23,14 @@ npm run build   # gera a pasta dist/
 
 ## Atualizar o conteúdo
 
-Todos os dados estão em `src/data.ts`. As soluções de avaliações pendentes não são publicadas no site.
+Os dados estão em `src/data/`:
+
+- `curso.ts`: módulos, aulas, avaliações, laboratórios e próximos passos
+- `explicacoes.ts`: explicação de cada módulo
+- `exercicios.ts`: exercícios de treino com dicas
+- `flashcards.ts`: cartões de memorização
+
+Regra: as perguntas e soluções das avaliações pendentes não são publicadas. Exercícios e flashcards usam outros valores e as dicas explicam o método, sem dar a resposta.
 
 ## Publicação
 

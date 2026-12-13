@@ -1,237 +1,72 @@
-import { useMemo, useState } from "react";
-import {
-  aulasModulo3,
-  avaliacoes,
-  conceitosAReforcar,
-  conceitosDominados,
-  laboratorios,
-  modulos,
-  pdus,
-  proximosPassos,
-  ultimaAtualizacao,
-  type Estado,
-  type Modulo,
-} from "./data";
+import { useRota } from "./hooks";
+import Inicio from "./views/Inicio";
+import Modulos from "./views/Modulos";
+import ModuloDetalhe from "./views/ModuloDetalhe";
+import Fluxos from "./views/Fluxos";
+import Praticar from "./views/Praticar";
+import Cartoes from "./views/Cartoes";
 
-const rotulo: Record<Estado, string> = {
-  concluido: "Concluído",
-  "em-curso": "Em curso",
-  pendente: "Avaliação pendente",
-  "por-iniciar": "Por iniciar",
-};
-
-function Selo({ estado, texto }: { estado: Estado; texto?: string }) {
-  return <span className={`selo selo-${estado}`}>{texto ?? rotulo[estado]}</span>;
-}
-
-type Filtro = "todos" | Estado;
-
-function CartaoModulo({ modulo }: { modulo: Modulo }) {
-  const [aberto, setAberto] = useState(modulo.estado === "em-curso");
-  return (
-    <article className={`modulo modulo-${modulo.estado}`}>
-      <button
-        className="modulo-cabecalho"
-        aria-expanded={aberto}
-        onClick={() => setAberto((a) => !a)}
-      >
-        <span className="modulo-numero">{String(modulo.numero).padStart(2, "0")}</span>
-        <span className="modulo-titulo">{modulo.titulo}</span>
-        <Selo estado={modulo.estado} />
-      </button>
-      {aberto && (
-        <ul className="conteudos">
-          {modulo.conteudos.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
-      )}
-    </article>
-  );
-}
+const separadores = [
+  { rota: "", rotulo: "Progresso", icone: "M4 19h16M7 16V10M12 16V6M17 16v-4" },
+  { rota: "modulos", rotulo: "Módulos", icone: "M4 5h16v4H4zM4 11h16v4H4zM4 17h10" },
+  { rota: "fluxos", rotulo: "Fluxos", icone: "M6 4h6v4H6zM12 16h6v4h-6zM9 8v4h6v4" },
+  { rota: "praticar", rotulo: "Praticar", icone: "M5 12l4 4L19 6" },
+  { rota: "cartoes", rotulo: "Cartões", icone: "M7 4h10v16H7zM4 7v10M20 7v10" },
+];
 
 export default function App() {
-  const [filtro, setFiltro] = useState<Filtro>("todos");
+  const [partes, ir] = useRota();
+  const [seccao, sub] = partes;
 
-  const concluidos = modulos.filter((m) => m.estado === "concluido").length;
-  const aulasConcluidas = aulasModulo3.filter((a) => a.estado === "concluido").length;
-  const progresso = Math.round(
-    ((concluidos + aulasConcluidas / aulasModulo3.length) / modulos.length) * 100,
-  );
-  const progressoM3 = Math.round((aulasConcluidas / aulasModulo3.length) * 100);
-  const avaliacoesFeitas = avaliacoes.filter((a) => a.percentagem !== undefined);
-  const media = Math.round(
-    avaliacoesFeitas.reduce((s, a) => s + (a.percentagem ?? 0), 0) / avaliacoesFeitas.length,
-  );
+  let vista;
+  switch (seccao) {
+    case "modulos":
+      vista = sub ? <ModuloDetalhe numero={Number(sub)} ir={ir} /> : <Modulos ir={ir} />;
+      break;
+    case "fluxos":
+      vista = <Fluxos ativo={sub} ir={ir} />;
+      break;
+    case "praticar":
+      vista = <Praticar conjuntoId={sub} ir={ir} />;
+      break;
+    case "cartoes":
+      vista = <Cartoes moduloInicial={sub ? Number(sub) : undefined} />;
+      break;
+    default:
+      vista = <Inicio ir={ir} />;
+  }
 
-  const visiveis = useMemo(
-    () => (filtro === "todos" ? modulos : modulos.filter((m) => m.estado === filtro)),
-    [filtro],
-  );
+  const ativo = seccao ?? "";
 
   return (
-    <>
-      <header className="topo">
-        <div className="largura">
-          <p className="sobretitulo">16 módulos · Português europeu</p>
-          <h1>Curso Completo de Redes de Computadores</h1>
-          <p className="lead">
-            Dos fundamentos ao projeto final: modelos OSI e TCP/IP, endereçamento, sub-redes,
-            switching, routing, Wi-Fi, Windows, segurança e redes empresariais.
-          </p>
-          <nav className="menu">
-            <a href="#progresso">Progresso</a>
-            <a href="#modulos">Módulos</a>
-            <a href="#modulo-3">Módulo 3</a>
-            <a href="#avaliacoes">Avaliações</a>
-            <a href="#laboratorios">Laboratórios</a>
-            <a href="#proximos">Próximos passos</a>
-          </nav>
-        </div>
+    <div className="app">
+      <header className="barra-topo">
+        <a href="#/" className="marca">
+          <img src="/favicon.svg" alt="" width={28} height={28} />
+          <span>
+            <strong>Redes de Computadores</strong>
+            <small>Curso completo · 16 módulos</small>
+          </span>
+        </a>
+        <nav className="nav-larga" aria-label="Secções">
+          {separadores.map((s) => (
+            <a key={s.rota} href={`#/${s.rota}`} className={ativo === s.rota ? "ativo" : ""}>{s.rotulo}</a>
+          ))}
+        </nav>
       </header>
 
-      <main className="largura">
-        <section id="progresso">
-          <h2>Progresso do aluno</h2>
-          <p className="subtexto">Última atualização: {ultimaAtualizacao}</p>
-          <div className="barra" role="progressbar" aria-valuenow={progresso} aria-valuemin={0} aria-valuemax={100}>
-            <div className="barra-preenchida" style={{ width: `${progresso}%` }} />
-          </div>
-          <p className="barra-legenda">{progresso}% do curso concluído</p>
-          <div className="estatisticas">
-            <div className="estatistica">
-              <span className="valor">
-                {concluidos}<small>/{modulos.length}</small>
-              </span>
-              <span className="legenda">Módulos concluídos</span>
-            </div>
-            <div className="estatistica">
-              <span className="valor">M3</span>
-              <span className="legenda">Módulo em curso ({progressoM3}% das aulas)</span>
-            </div>
-            <div className="estatistica">
-              <span className="valor">3.5</span>
-              <span className="legenda">Aula em curso</span>
-            </div>
-            <div className="estatistica">
-              <span className="valor">{media}%</span>
-              <span className="legenda">Média das avaliações feitas (objetivo ≥ 80%)</span>
-            </div>
-          </div>
-          <div className="duas-colunas">
-            <div className="painel">
-              <h3>Conceitos dominados</h3>
-              <ul>{conceitosDominados.map((c) => <li key={c}>{c}</li>)}</ul>
-            </div>
-            <div className="painel">
-              <h3>A reforçar</h3>
-              <ul>{conceitosAReforcar.map((c) => <li key={c}>{c}</li>)}</ul>
-            </div>
-          </div>
-        </section>
+      <main className="conteudo">{vista}</main>
 
-        <section id="modulos">
-          <h2>Estrutura do curso</h2>
-          <div className="filtros" role="group" aria-label="Filtrar módulos">
-            {(["todos", "concluido", "em-curso", "por-iniciar"] as Filtro[]).map((f) => (
-              <button
-                key={f}
-                className={filtro === f ? "ativo" : ""}
-                onClick={() => setFiltro(f)}
-              >
-                {f === "todos" ? "Todos" : rotulo[f as Estado]}
-              </button>
-            ))}
-          </div>
-          <div className="grelha">
-            {visiveis.map((m) => (
-              <CartaoModulo key={m.numero} modulo={m} />
-            ))}
-          </div>
-        </section>
-
-        <section id="modulo-3">
-          <h2>Módulo 3: aulas</h2>
-          <ol className="linha-tempo">
-            {aulasModulo3.map((a) => (
-              <li key={a.codigo} className={`aula aula-${a.estado}`}>
-                <div className="aula-cabecalho">
-                  <strong>Aula {a.codigo}</strong>
-                  <span>{a.titulo}</span>
-                  <Selo estado={a.estado} />
-                </div>
-                <p>{a.resumo}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="painel">
-            <h3>Lembrete: PDU por camada</h3>
-            <table>
-              <thead>
-                <tr><th>Camada</th><th>PDU</th></tr>
-              </thead>
-              <tbody>
-                {pdus.map((p) => (
-                  <tr key={p.camada}><td>{p.camada}</td><td>{p.pdu}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section id="avaliacoes">
-          <h2>Avaliações</h2>
-          <p className="subtexto">
-            5 perguntas de escolha múltipla por aula, uma só correta. Objetivo: 80% ou mais.
-          </p>
-          <table className="tabela-avaliacoes">
-            <thead>
-              <tr><th>Aula</th><th>Resultado</th><th>Estado</th></tr>
-            </thead>
-            <tbody>
-              {avaliacoes.map((a) => (
-                <tr key={a.aula}>
-                  <td>{a.aula}</td>
-                  <td>
-                    {a.resultado}
-                    {a.percentagem !== undefined && <span className="pct"> ({a.percentagem}%)</span>}
-                  </td>
-                  <td><Selo estado={a.estado} texto={a.nota} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-
-        <section id="laboratorios">
-          <h2>Laboratórios práticos</h2>
-          <div className="duas-colunas">
-            {laboratorios.map((l) => (
-              <div className="painel" key={l.aula}>
-                <div className="aula-cabecalho">
-                  <strong>Aula {l.aula}</strong>
-                  <Selo estado={l.estado} />
-                </div>
-                <h3>{l.titulo}</h3>
-                <ul className="comandos">
-                  {l.passos.map((p) => <li key={p}>{p}</li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="proximos">
-          <h2>Próximos passos</h2>
-          <ol className="passos">
-            {proximosPassos.map((p) => <li key={p}>{p}</li>)}
-          </ol>
-        </section>
-      </main>
-
-      <footer className="rodape">
-        <div className="largura">Curso Completo de Redes de Computadores · Atualizado a {ultimaAtualizacao}</div>
-      </footer>
-    </>
+      <nav className="nav-inferior" aria-label="Secções">
+        {separadores.map((s) => (
+          <a key={s.rota} href={`#/${s.rota}`} className={ativo === s.rota ? "ativo" : ""} aria-current={ativo === s.rota ? "page" : undefined}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d={s.icone} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>{s.rotulo}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
   );
 }

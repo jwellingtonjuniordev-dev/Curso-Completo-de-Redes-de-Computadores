@@ -1,4 +1,5 @@
 // Exercícios de treino com dicas progressivas.
+import { conjuntosModulos } from "./exercicios-modulos";
 // Regra: nenhum exercício repete perguntas das avaliações ou dos exercícios pendentes (3.2 e 3.5),
 // e as dicas explicam o método sem dar a resposta. Os valores usados são diferentes dos da avaliação.
 
@@ -20,7 +21,7 @@ export interface ConjuntoExercicios {
   exercicios: Exercicio[];
 }
 
-export const conjuntos: ConjuntoExercicios[] = [
+const conjuntosBase: ConjuntoExercicios[] = [
   {
     id: "m1",
     titulo: "Fundamentos de redes",
@@ -279,3 +280,5 @@ export const conjuntos: ConjuntoExercicios[] = [
     ],
   },
 ];
+
+export const conjuntos: ConjuntoExercicios[] = [...conjuntosBase, ...conjuntosModulos];

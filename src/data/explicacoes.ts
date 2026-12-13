@@ -32,6 +32,7 @@ export const explicacoes: Record<number, Explicacao> = {
       { termo: "Cliente-servidor", explicacao: "Um servidor central fornece serviços e os clientes pedem-nos. Mais controlo e segurança; é o modelo das empresas." },
       { termo: "Peer-to-peer", explicacao: "Todos os computadores são iguais e partilham entre si, sem servidor central. Simples, mas difícil de gerir em grande escala." },
     ],
+    fluxos: ["tipos-rede"],
   },
   2: {
     resumo:
@@ -50,6 +51,7 @@ export const explicacoes: Record<number, Explicacao> = {
       { termo: "Full-duplex", explicacao: "Envia e recebe ao mesmo tempo. Half-duplex só faz uma coisa de cada vez. A autonegociação acerta isto entre os dois lados." },
       { termo: "Endereço MAC", explicacao: "Identificador de 48 bits da placa de rede, escrito em hexadecimal (ex.: 00-1A-2B-3C-4D-5E). Serve dentro da rede local." },
     ],
+    fluxos: ["equipamentos"],
   },
   3: {
     resumo:
@@ -102,7 +104,7 @@ export const explicacoes: Record<number, Explicacao> = {
       { termo: "Fórmula de hosts", explicacao: "2^n − 2, em que n é o número de bits de host. Tiram-se 2 por causa da rede e do broadcast." },
       { termo: "Operação AND", explicacao: "IP AND máscara, bit a bit, dá o endereço de rede. 1 AND 1 = 1; todos os outros casos dão 0." },
     ],
-    fluxos: ["local-remoto"],
+    fluxos: ["sub-rede", "local-remoto"],
   },
   6: {
     resumo:
@@ -119,6 +121,7 @@ export const explicacoes: Record<number, Explicacao> = {
       { termo: "Porta trunk", explicacao: "Transporta várias VLANs entre switches, marcando cada trama com a sua etiqueta 802.1Q." },
       { termo: "Inter-VLAN", explicacao: "Para VLANs diferentes comunicarem é preciso um router ou um switch de camada 3." },
     ],
+    fluxos: ["switch-mac"],
   },
   7: {
     resumo:
@@ -134,6 +137,7 @@ export const explicacoes: Record<number, Explicacao> = {
       { termo: "Rota predefinida (0.0.0.0/0)", explicacao: "\"Tudo o que não conheço vai por aqui.\" É o gateway dos routers." },
       { termo: "NAT e PAT", explicacao: "Trocam o IP privado pelo público à saída. O PAT usa portas para que muitos dispositivos partilhem um só IP." },
     ],
+    fluxos: ["routing-nat"],
   },
   8: {
     resumo:
@@ -150,7 +154,7 @@ export const explicacoes: Record<number, Explicacao> = {
       { termo: "ICMP", explicacao: "Mensagens de controlo e erro. É o que o ping e o tracert usam." },
       { termo: "ARP", explicacao: "Descobre o MAC a partir de um IP na rede local." },
     ],
-    fluxos: ["dhcp"],
+    fluxos: ["dns", "dhcp"],
   },
   9: {
     resumo:
@@ -166,6 +170,7 @@ export const explicacoes: Record<number, Explicacao> = {
       { termo: "WPA2 e WPA3", explicacao: "Protocolos de segurança. WPA3 é o mais recente e resiste melhor a ataques à palavra-passe." },
       { termo: "Roaming", explicacao: "Passar de um access point para outro sem perder a ligação." },
     ],
+    fluxos: ["wifi"],
   },
   10: {
     resumo:
@@ -181,6 +186,7 @@ export const explicacoes: Record<number, Explicacao> = {
       { termo: "Firewall do Windows", explicacao: "Regras de entrada e saída por programa, porta e perfil de rede (domínio, privado, público)." },
       { termo: "Partilhas", explicacao: "Pastas disponibilizadas na rede, com permissões de partilha e NTFS." },
     ],
+    fluxos: ["comandos"],
   },
   11: {
     resumo:
@@ -211,6 +217,7 @@ export const explicacoes: Record<number, Explicacao> = {
       { termo: "Segmentação", explicacao: "Separar a rede em zonas (VLANs, sub-redes) para limitar o alcance de um ataque." },
       { termo: "Menor privilégio", explicacao: "Cada utilizador e serviço só tem o acesso de que precisa." },
     ],
+    fluxos: ["acl"],
   },
   13: {
     resumo:
@@ -226,6 +233,7 @@ export const explicacoes: Record<number, Explicacao> = {
       { termo: "Active Directory", explicacao: "Diretório central de utilizadores, computadores e permissões num domínio Windows." },
       { termo: "GPO", explicacao: "Políticas de grupo que aplicam configurações a muitos PCs e utilizadores de uma vez." },
     ],
+    fluxos: ["hierarquia"],
   },
   14: {
     resumo:
@@ -240,6 +248,7 @@ export const explicacoes: Record<number, Explicacao> = {
       { termo: "Host-only", explicacao: "A VM só fala com o anfitrião (e com outras VMs host-only)." },
       { termo: "Internal Network", explicacao: "As VMs falam só entre si, isoladas do anfitrião e da rede física." },
     ],
+    fluxos: ["vm-rede"],
   },
   15: {
     resumo:
@@ -254,7 +263,7 @@ export const explicacoes: Record<number, Explicacao> = {
       { termo: "netstat", explicacao: "Lista as ligações e as portas abertas no próprio PC." },
       { termo: "Linha de base", explicacao: "Saber como a rede se comporta quando está bem, para reconhecer o que é anormal." },
     ],
-    fluxos: ["encapsulamento"],
+    fluxos: ["wireshark-ping", "encapsulamento"],
   },
   16: {
     resumo:
@@ -269,5 +278,6 @@ export const explicacoes: Record<number, Explicacao> = {
       { termo: "Implementação", explicacao: "Configuração em laboratório (Packet Tracer ou VMs) e testes." },
       { termo: "Documentação", explicacao: "Diagramas, tabelas de IP, configurações e procedimentos." },
     ],
+    fluxos: ["projeto"],
   },
 };

@@ -42,7 +42,9 @@ O progresso de estudo (flashcards e exercícios) fica no dispositivo e pode ser 
 
 Ao juntar dispositivos nada se perde: fica o melhor resultado de cada exercício e a marcação mais recente de cada cartão.
 
-Para ativar a sincronização automática: no Vercel, **Storage → Create → Upstash (Redis)** e ligar ao projeto. As variáveis `KV_REST_API_URL` e `KV_REST_API_TOKEN` (ou `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN`) são criadas automaticamente. Depois é preciso uma nova publicação (Redeploy).
+Estado: ativa (Upstash Redis ligado ao projeto a 14/12/2026).
+
+Para a ativar noutro projeto: no Vercel, **Storage → Create → Upstash (Redis)** e ligar ao projeto. As variáveis `KV_REST_API_URL` e `KV_REST_API_TOKEN` (ou `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN`) são criadas automaticamente. Depois é preciso uma nova publicação (Redeploy).
 
 ## Publicação
 

@@ -5,7 +5,7 @@ Site do curso (React + TypeScript + Vite), em português europeu e pensado prime
 - **Progresso:** anel de progresso, mapa dos 16 módulos, aulas do módulo em curso e avaliações face ao objetivo de 80%.
 - **Módulos:** explicação clara de cada módulo, analogia, conceitos-chave e ligações para estudar.
 - **Fluxogramas dinâmicos:** 18 diagramas animados e interativos, pelo menos um por módulo (árvores de decisão, diagramas de sequência e percursos por cenários).
-- **Praticar:** exercícios de treino para os 16 módulos, com dicas progressivas e explicação após cada resposta.
+- **Praticar:** exercícios de treino para os 16 módulos, com dicas progressivas e explicação após cada resposta. A ordem das perguntas e das opções é sorteada em cada sessão, e o teste aleatório sorteia 5 perguntas de um módulo ou de todos.
 - **Flashcards:** cartões de memorização para os 16 módulos, com progresso guardado no dispositivo.
 
 ## Desenvolvimento

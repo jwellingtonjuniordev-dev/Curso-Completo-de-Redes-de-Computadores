@@ -18,7 +18,7 @@ const separadores = [
 
 export default function App() {
   const [partes, ir] = useRota();
-  const [seccao, sub] = partes;
+  const [seccao, sub, extra] = partes;
 
   let vista;
   switch (seccao) {
@@ -29,7 +29,7 @@ export default function App() {
       vista = <Fluxos ativo={sub} ir={ir} />;
       break;
     case "praticar":
-      vista = <Praticar conjuntoId={sub} ir={ir} />;
+      vista = <Praticar key={`${sub}-${extra}`} conjuntoId={sub} extra={extra} ir={ir} />;
       break;
     case "sincronizar":
       vista = <Sincronizar ir={ir} />;

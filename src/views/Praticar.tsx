@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Barra, Cartao } from "../components/ui";
 import { conjuntos, type ConjuntoExercicios } from "../data/exercicios";
-import { CHAVE_EXERCICIOS, useGuardado } from "../hooks";
+import { registarExercicios, useProgresso } from "../lib/progresso";
 
 function Sessao({ conjunto, aoTerminar }: { conjunto: ConjuntoExercicios; aoTerminar: (certos: number) => void }) {
   const [indice, setIndice] = useState(0);
@@ -103,7 +103,7 @@ function Sessao({ conjunto, aoTerminar }: { conjunto: ConjuntoExercicios; aoTerm
 }
 
 export default function Praticar({ conjuntoId, ir }: { conjuntoId?: string; ir: (r: string) => void }) {
-  const [melhores, setMelhores] = useGuardado<Record<string, number>>(CHAVE_EXERCICIOS, {});
+  const melhores = useProgresso().exercicios;
   const conjunto = conjuntos.find((c) => c.id === conjuntoId);
 
   if (conjunto) {
@@ -115,7 +115,7 @@ export default function Praticar({ conjuntoId, ir }: { conjuntoId?: string; ir: 
         <Sessao
           key={conjunto.id}
           conjunto={conjunto}
-          aoTerminar={(certos) => setMelhores((m) => ({ ...m, [conjunto.id]: Math.max(m[conjunto.id] ?? 0, certos) }))}
+          aoTerminar={(certos) => registarExercicios(conjunto.id, certos)}
         />
       </div>
     );

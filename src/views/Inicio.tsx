@@ -10,11 +10,13 @@ import {
 } from "../data/curso";
 import { flashcards } from "../data/flashcards";
 import { conjuntos } from "../data/exercicios";
-import { CHAVE_CARTOES, CHAVE_EXERCICIOS, useGuardado } from "../hooks";
+import { cartoesSabidos, useProgresso, useSync } from "../lib/progresso";
 
 export default function Inicio({ ir }: { ir: (r: string) => void }) {
-  const [sabidos] = useGuardado<string[]>(CHAVE_CARTOES, []);
-  const [melhores] = useGuardado<Record<string, number>>(CHAVE_EXERCICIOS, {});
+  const progressoEstudo = useProgresso();
+  const sync = useSync();
+  const sabidos = cartoesSabidos(progressoEstudo);
+  const melhores = progressoEstudo.exercicios;
 
   const concluidos = modulos.filter((m) => m.estado === "concluido").length;
   const aulasFeitas = aulasModulo3.filter((a) => a.estado === "concluido").length;
@@ -24,7 +26,7 @@ export default function Inicio({ ir }: { ir: (r: string) => void }) {
 
   const totalExercicios = conjuntos.reduce((s, c) => s + c.exercicios.length, 0);
   const certosMelhor = conjuntos.reduce((s, c) => s + (melhores[c.id] ?? 0), 0);
-  const cartoesSabidos = sabidos.filter((id) => flashcards.some((f) => f.id === id)).length;
+  const nSabidos = sabidos.filter((id) => flashcards.some((f) => f.id === id)).length;
 
   return (
     <div className="vista">
@@ -99,18 +101,22 @@ export default function Inicio({ ir }: { ir: (r: string) => void }) {
 
       <section>
         <h2>O teu estudo neste site</h2>
-        <p className="subtexto">Guardado só neste dispositivo.</p>
+        <button className={`aviso-sync ${sync.codigo ? "ligado" : ""}`} onClick={() => ir("sincronizar")}>
+          {sync.codigo
+            ? `Sincronizado entre dispositivos (código ${sync.codigo}). Gerir →`
+            : "Guardado só neste dispositivo. Toca para sincronizar com o telemóvel ou outro computador →"}
+        </button>
         <div className="grelha-2">
           <Cartao>
             <h3>Flashcards</h3>
-            <p className="numero-grande">{cartoesSabidos}<small>/{flashcards.length}</small></p>
-            <Barra valor={Math.round((cartoesSabidos / flashcards.length) * 100)} />
+            <p className="numero-grande">{nSabidos}<small>/{flashcards.length}</small></p>
+            <Barra valor={Math.round((nSabidos / flashcards.length) * 100)} />
             <button className="ligacao" onClick={() => ir("cartoes")}>Rever cartões →</button>
           </Cartao>
           <Cartao>
             <h3>Exercícios de treino</h3>
             <p className="numero-grande">{certosMelhor}<small>/{totalExercicios}</small></p>
-            <Barra valor={Math.round((certosMelhor / totalExercicios) * 100)} />
+            <Barra valor={Math.round((Math.min(certosMelhor, totalExercicios) / totalExercicios) * 100)} />
             <button className="ligacao" onClick={() => ir("praticar")}>Praticar →</button>
           </Cartao>
         </div>

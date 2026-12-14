@@ -5,6 +5,8 @@ import ModuloDetalhe from "./views/ModuloDetalhe";
 import Fluxos from "./views/Fluxos";
 import Praticar from "./views/Praticar";
 import Cartoes from "./views/Cartoes";
+import Sincronizar from "./views/Sincronizar";
+import { useSync } from "./lib/progresso";
 
 const separadores = [
   { rota: "", rotulo: "Progresso", icone: "M4 19h16M7 16V10M12 16V6M17 16v-4" },
@@ -29,6 +31,9 @@ export default function App() {
     case "praticar":
       vista = <Praticar conjuntoId={sub} ir={ir} />;
       break;
+    case "sincronizar":
+      vista = <Sincronizar ir={ir} />;
+      break;
     case "cartoes":
       vista = <Cartoes moduloInicial={sub ? Number(sub) : undefined} />;
       break;
@@ -37,6 +42,7 @@ export default function App() {
   }
 
   const ativo = seccao ?? "";
+  const sync = useSync();
 
   return (
     <div className="app">
@@ -47,6 +53,12 @@ export default function App() {
             <strong>Redes de Computadores</strong>
             <small>Curso completo · 16 módulos</small>
           </span>
+        </a>
+        <a href="#/sincronizar" className={`botao-sync ${sync.codigo ? "ligado" : ""} estado-${sync.estado}`} aria-label="Sincronizar progresso" title={sync.codigo ? "Sincronização ligada" : "Sincronizar entre dispositivos"}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.6 4.2 4.2 0 0 0 7 18z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+            {sync.codigo && <path d="M9.5 13.5l2 2 3.5-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />}
+          </svg>
         </a>
         <nav className="nav-larga" aria-label="Secções">
           {separadores.map((s) => (

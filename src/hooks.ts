@@ -20,31 +20,6 @@ export function useRota(): [string[], (rota: string) => void] {
   return [partes, ir];
 }
 
-export function useGuardado<T>(chave: string, inicial: T): [T, (v: T | ((a: T) => T)) => void] {
-  const [valor, setValor] = useState<T>(() => {
-    try {
-      const bruto = localStorage.getItem(chave);
-      return bruto ? (JSON.parse(bruto) as T) : inicial;
-    } catch {
-      return inicial;
-    }
-  });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(chave, JSON.stringify(valor));
-    } catch {
-      // armazenamento indisponível (modo privado): ignorar
-    }
-  }, [chave, valor]);
-
-  return [valor, setValor];
-}
-
-// Estado de estudo partilhado entre vistas
-export const CHAVE_CARTOES = "redes:cartoes-sabidos";
-export const CHAVE_EXERCICIOS = "redes:exercicios-melhor";
-
 export function usePrefereMenosMovimento() {
   const [reduzir, setReduzir] = useState(
     () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false,

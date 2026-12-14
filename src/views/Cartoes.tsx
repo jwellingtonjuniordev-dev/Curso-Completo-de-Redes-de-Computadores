@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Barra } from "../components/ui";
 import { flashcards } from "../data/flashcards";
-import { CHAVE_CARTOES, useGuardado } from "../hooks";
+import { cartoesSabidos, marcarCartao, useProgresso } from "../lib/progresso";
 
 function baralhar<T>(lista: T[]): T[] {
   const a = [...lista];
@@ -15,7 +15,7 @@ function baralhar<T>(lista: T[]): T[] {
 const modulosComCartoes = [...new Set(flashcards.map((f) => f.modulo))];
 
 export default function Cartoes({ moduloInicial }: { moduloInicial?: number }) {
-  const [sabidos, setSabidos] = useGuardado<string[]>(CHAVE_CARTOES, []);
+  const sabidos = cartoesSabidos(useProgresso());
   const [modulo, setModulo] = useState<number | "todos">(moduloInicial ?? "todos");
   const [soPorSaber, setSoPorSaber] = useState(false);
   const [semente, setSemente] = useState(0);
@@ -38,7 +38,7 @@ export default function Cartoes({ moduloInicial }: { moduloInicial?: number }) {
   const avancar = () => { setVirado(false); setIndice((i) => i + 1); };
   const marcar = (sei: boolean) => {
     if (!cartao) return;
-    setSabidos((s) => (sei ? [...new Set([...s, cartao.id])] : s.filter((id) => id !== cartao.id)));
+    marcarCartao(cartao.id, sei);
     avancar();
   };
 

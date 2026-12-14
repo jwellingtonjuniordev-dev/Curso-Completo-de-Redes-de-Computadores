@@ -33,6 +33,17 @@ Os dados estão em `src/data/`:
 
 Regra: as perguntas e soluções das avaliações pendentes não são publicadas. Exercícios e flashcards usam outros valores e as dicas explicam o método, sem dar a resposta.
 
+## Sincronização entre dispositivos
+
+O progresso de estudo (flashcards e exercícios) fica no dispositivo e pode ser sincronizado:
+
+- **Automática:** no separador Progresso → Sincronizar, cria-se um código (ex.: `abcd-efgh-jk23`) e usa-se o mesmo código nos outros dispositivos. A função `api/progresso.ts` guarda o progresso no Upstash Redis.
+- **Manual:** exportar um código `REDES1:…` num dispositivo e importá-lo no outro. Funciona sem servidor.
+
+Ao juntar dispositivos nada se perde: fica o melhor resultado de cada exercício e a marcação mais recente de cada cartão.
+
+Para ativar a sincronização automática: no Vercel, **Storage → Create → Upstash (Redis)** e ligar ao projeto. As variáveis `KV_REST_API_URL` e `KV_REST_API_TOKEN` (ou `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN`) são criadas automaticamente. Depois é preciso uma nova publicação (Redeploy).
+
 ## Publicação
 
 Publicado no Vercel (Framework Preset: Vite, comando `npm run build`, pasta `dist`). Cada push para `main` gera uma nova publicação.

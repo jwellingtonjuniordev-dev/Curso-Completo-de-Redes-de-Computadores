@@ -218,7 +218,7 @@ export default function Praticar({ conjuntoId, extra, ir }: { conjuntoId?: strin
         <span>
           <span className="atalho-tipo">Oficial</span>
           <strong>Avaliações das aulas</strong>
-          <small>3.2 (recuperação), 3.5 e exercícios de consolidação da 3.5. Corrigidas no servidor e registadas no teu progresso.</small>
+          <small>3.2 (recuperação), 3.4 (verificação), 3.5 e exercícios de consolidação da 3.5. Corrigidas no servidor e registadas no teu progresso.</small>
         </span>
         <span className="seta" aria-hidden="true">›</span>
       </button>

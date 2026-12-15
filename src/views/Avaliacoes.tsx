@@ -289,7 +289,6 @@ export default function Avaliacoes({ id, ir }: { id?: string; ir: (r: string) =>
           );
         })}
       </div>
-      <p className="nota">A verificação da Aula 3.4 aparece aqui quando for preparada no chat do curso.</p>
     </div>
   );
 }

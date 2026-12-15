@@ -69,6 +69,21 @@ export const avaliacoesOficiais: AvaliacaoOficial[] = [
     ],
   },
   {
+    id: "v34",
+    aula: "3.4",
+    modulo: 3,
+    titulo: "Verificação da Aula 3.4: protocolos e comunicação entre dispositivos",
+    tipo: "avaliacao",
+    descricao: "5 perguntas de escolha múltipla sobre os conteúdos do Módulo 3 ainda sem avaliação. Objetivo: 80% ou mais.",
+    perguntas: [
+      { id: "q1", enunciado: "O que é um protocolo de comunicação?", opcoes: ["Um cabo que liga dois equipamentos de rede", "Um conjunto de regras que define o formato, a ordem e as ações na troca de mensagens", "Um programa que protege o computador contra vírus", "O endereço físico gravado na placa de rede"] },
+      { id: "q2", enunciado: "Que protocolo descobre o endereço MAC que corresponde a um endereço IP na rede local?", opcoes: ["DNS", "DHCP", "ARP", "HTTP"] },
+      { id: "q3", enunciado: "Um PC envia uma trama para outro PC da mesma LAN. Que informação usa o switch para escolher a porta de saída?", opcoes: ["O endereço IP de destino", "O endereço MAC de destino", "A porta TCP de destino", "O nome DNS do destino"] },
+      { id: "q4", enunciado: "Ao abrir uma página web numa rede com cabo, que sequência de protocolos é usada, da aplicação para o meio físico?", opcoes: ["HTTP → UDP → ARP → IP", "TCP → HTTP → IP → Ethernet", "IP → TCP → HTTP → Ethernet", "HTTP → TCP → IP → Ethernet"] },
+      { id: "q5", enunciado: "Que tipo de comunicação entrega uma mensagem a todos os dispositivos da rede local?", opcoes: ["Unicast", "Multicast", "Broadcast", "Anycast"] },
+    ],
+  },
+  {
     id: "e35",
     aula: "3.5",
     modulo: 3,

@@ -464,6 +464,53 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
 .separador::before, .separador::after { content: ""; flex: 1; height: 1px; background: var(--borda); }
 .mensagem { margin-top: 12px; font-weight: 600; }
 
+/* ---------- Evolução ---------- */
+.estatisticas-evolucao { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+.estatisticas-evolucao div { background: var(--superficie); border: 1px solid var(--borda); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; }
+.estatisticas-evolucao strong { font-size: 1.4rem; }
+.estatisticas-evolucao span { font-size: 0.8rem; color: var(--suave); }
+.grafico-evolucao { position: relative; height: 140px; display: flex; align-items: flex-end; gap: 4px; padding-top: 8px; border-bottom: 1px solid var(--borda); }
+.grafico-coluna { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.grafico-barra { width: 100%; border-radius: 6px 6px 0 0; transition: height 0.6s ease; }
+.grafico-barra.ok { background: var(--concluido); }
+.grafico-barra.baixo { background: var(--pendente); }
+.grafico-meta { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--suave); opacity: 0.6; }
+.grafico-meta span { position: absolute; right: 0; top: -18px; font-size: 0.7rem; color: var(--suave); }
+.grafico-eixo { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--suave); margin-top: 4px; }
+.dominio { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.dominio .linha-avaliacao { font-size: 0.88rem; }
+.historico { list-style: none; margin: 0; padding: 0; }
+.historico li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borda); }
+.historico li:last-child { border-bottom: 0; }
+.historico li > span:first-child { display: flex; flex-direction: column; }
+.historico small { color: var(--suave); font-size: 0.78rem; }
+.historico .pct { font-weight: 800; padding: 3px 9px; border-radius: 999px; font-size: 0.85rem; white-space: nowrap; }
+.pct.ok { background: var(--concluido-fundo); color: var(--concluido); }
+.pct.baixo { background: var(--pendente-fundo); color: var(--pendente); }
+.resultado.abaixo, .melhor.abaixo { color: var(--pendente); }
+
+/* ---------- Avaliações ---------- */
+.cartao-avaliacoes { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer; margin-bottom: 12px;
+  background: linear-gradient(140deg, #123a78, #1f5fbf); color: #fff; border: 0; border-radius: var(--raio); padding: 16px; }
+.cartao-avaliacoes > span:first-child { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.cartao-avaliacoes .atalho-tipo { color: rgba(255,255,255,0.8); }
+.cartao-avaliacoes small { opacity: 0.9; font-size: 0.85rem; }
+.cartao-avaliacoes .seta { color: #fff; }
+.opcao.escolhida { border-color: var(--primaria); background: var(--curso-fundo); }
+.opcao.escolhida .letra { background: var(--primaria); color: var(--primaria-texto); }
+.regras { padding-left: 20px; margin: 0 0 12px; }
+.regras li { margin-bottom: 6px; }
+.lista-rever { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+.rever-item { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; border: 1px solid var(--borda); background: var(--superficie); cursor: pointer; }
+.rever-item span { font-size: 0.88rem; color: var(--suave); }
+.confirmar { background: var(--pendente-fundo); border-radius: 12px; padding: 14px; }
+.mensagem.erro { color: var(--erro); }
+.lista-correcao { list-style: none; margin: 0; padding: 0; }
+.correcao { border-left: 4px solid var(--concluido); }
+.correcao.errado { border-left-color: var(--erro); }
+.correcao p { margin-bottom: 6px; }
+.correcao-titulo { font-weight: 600; }
+
 /* ---------- Praticar ---------- */
 .sessao-topo { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--suave); margin-bottom: 6px; }
 .pergunta { font-size: 1.12rem; margin: 18px 0 12px; }
@@ -526,6 +573,7 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
   .dhcp-ator strong { font-size: 0.85rem; }
   .bloco { padding: 16px 12px; font-size: 0.9rem; }
   .lista-fluxos, .lista-conjuntos { grid-template-columns: 1fr 1fr; }
+  .estatisticas-evolucao { grid-template-columns: repeat(4, 1fr); }
   .seq { column-gap: 10px; }
   .seq-ator strong, .seq-rotulo { font-size: 0.8rem; }
   .seq-ator small { font-size: 0.68rem; }

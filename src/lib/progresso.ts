@@ -1,6 +1,6 @@
 // Progresso de estudo: guardado no dispositivo e, se houver código de sincronização, na nuvem.
 import { useSyncExternalStore } from "react";
-import { fundir, progressoVazio, sanear, type Progresso } from "./fundir";
+import { fundir, progressoVazio, sanear, type Progresso, type Tentativa } from "./fundir";
 
 const CHAVE = "redes:progresso-v2";
 const CHAVE_CODIGO = "redes:codigo-sync";
@@ -77,6 +77,30 @@ export function registarExercicios(conjunto: string, certos: number) {
   if ((progresso.exercicios[conjunto] ?? 0) >= certos) return;
   const agora = Date.now();
   definir({ ...progresso, exercicios: { ...progresso.exercicios, [conjunto]: certos }, t: agora }, "local");
+}
+
+/* ---------- Tentativas (cada resposta fica gravada logo) ---------- */
+
+function novoId(): string {
+  const v = crypto.getRandomValues(new Uint32Array(2));
+  return `t-${Date.now().toString(36)}-${v[0].toString(36)}${v[1].toString(36)}`.slice(0, 40);
+}
+
+export function iniciarTentativa(tipo: Tentativa["tipo"], ref: string, titulo: string, total: number): string {
+  // A tentativa só é guardada quando houver a primeira resposta.
+  const id = novoId();
+  pendentes.set(id, { tipo, ref, titulo: titulo.slice(0, 80), total, t0: Date.now(), t: Date.now(), r: {} });
+  return id;
+}
+const pendentes = new Map<string, Tentativa>();
+
+export function registarResposta(tentativa: string, pergunta: string, certa: boolean, modulo: number) {
+  const base = progresso.tentativas[tentativa] ?? pendentes.get(tentativa);
+  if (!base) return;
+  pendentes.delete(tentativa);
+  const agora = Date.now();
+  const atualizada: Tentativa = { ...base, t: agora, r: { ...base.r, [pergunta]: { c: certa, m: modulo } } };
+  definir({ ...progresso, tentativas: { ...progresso.tentativas, [tentativa]: atualizada }, t: agora }, "local");
 }
 
 /* ---------- Transferência manual por código ---------- */

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Cartao, Selo } from "../components/ui";
-import { aulasModulo3, laboratorios, modulos, pdus } from "../data/curso";
+import { laboratorios, modulos, pdus } from "../data/curso";
+import { useEstadoCurso } from "../lib/estadoCurso";
 import { explicacoes } from "../data/explicacoes";
 import { conjuntos } from "../data/exercicios";
 import { flashcards } from "../data/flashcards";
@@ -10,6 +11,7 @@ export default function ModuloDetalhe({ numero, ir }: { numero: number; ir: (r: 
   const modulo = modulos.find((m) => m.numero === numero);
   const exp = explicacoes[numero];
   const [aberto, setAberto] = useState<number | null>(0);
+  const { aulas: aulasModulo3 } = useEstadoCurso();
 
   if (!modulo || !exp) {
     return (

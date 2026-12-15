@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Barra, Cartao } from "../components/ui";
 import { conjuntos, type ConjuntoExercicios, type Exercicio } from "../data/exercicios";
 import { modulos } from "../data/curso";
-import { registarExercicios, useProgresso } from "../lib/progresso";
+import { iniciarTentativa, registarExercicios, registarResposta, useProgresso } from "../lib/progresso";
 
 function baralhar<T>(lista: T[]): T[] {
   const a = [...lista];
@@ -14,7 +14,7 @@ function baralhar<T>(lista: T[]): T[] {
 }
 
 // Sorteia a ordem das perguntas e, em cada uma, a ordem das opções (a resposta certa acompanha a sua opção).
-function sortear(exercicios: Exercicio[], quantas?: number): Exercicio[] {
+function sortear<T extends Exercicio>(exercicios: T[], quantas?: number): T[] {
   return baralhar(exercicios)
     .slice(0, quantas ?? exercicios.length)
     .map((ex) => {
@@ -26,16 +26,24 @@ function sortear(exercicios: Exercicio[], quantas?: number): Exercicio[] {
 const TAMANHO_TESTE = 5;
 const todasAsPerguntas = conjuntos.flatMap((c) => c.exercicios.map((e) => ({ ...e, modulo: c.modulo })));
 
+type ExercicioComModulo = Exercicio & { modulo?: number };
+
 function Sessao({
   conjunto,
   quantas,
+  tipo,
+  ref,
   aoTerminar,
 }: {
   conjunto: ConjuntoExercicios;
   quantas?: number;
+  tipo: "treino" | "aleatorio";
+  ref: string;
   aoTerminar?: (certos: number) => void;
 }) {
-  const [exercicios, setExercicios] = useState(() => sortear(conjunto.exercicios, quantas));
+  const [exercicios, setExercicios] = useState<ExercicioComModulo[]>(() => sortear(conjunto.exercicios, quantas));
+  const novaTentativa = (n: number) => iniciarTentativa(tipo, ref, conjunto.titulo, n);
+  const [tentativa, setTentativa] = useState(() => novaTentativa(exercicios.length));
   const [indice, setIndice] = useState(0);
   const [escolha, setEscolha] = useState<number | null>(null);
   const [dicas, setDicas] = useState(0);
@@ -49,6 +57,7 @@ function Sessao({
   const responder = (i: number) => {
     if (escolha !== null) return;
     setEscolha(i);
+    registarResposta(tentativa, ex.id, i === ex.correta, ex.modulo ?? conjunto.modulo);
     if (i === ex.correta) {
       setCertos((c) => c + 1);
       if (dicas === 0) setSemDica((s) => s + 1);
@@ -81,7 +90,7 @@ function Sessao({
         {conjunto.preparaAvaliacao && pct >= 80 && (
           <p className="nota">Quando te sentires seguro, responde à avaliação {conjunto.preparaAvaliacao} no chat do curso.</p>
         )}
-        <button className="botao" onClick={() => { setExercicios(sortear(conjunto.exercicios, quantas)); setIndice(0); setEscolha(null); setDicas(0); setCertos(0); setSemDica(0); setFim(false); }}>
+        <button className="botao" onClick={() => { const novos = sortear(conjunto.exercicios, quantas); setExercicios(novos); setTentativa(novaTentativa(novos.length)); setIndice(0); setEscolha(null); setDicas(0); setCertos(0); setSemDica(0); setFim(false); }}>
           {quantas ? "Sortear outras perguntas" : "Repetir (nova ordem)"}
         </button>
       </Cartao>
@@ -144,7 +153,7 @@ export default function Praticar({ conjuntoId, extra, ir }: { conjuntoId?: strin
     const banco = m ? todasAsPerguntas.filter((e) => e.modulo === m) : todasAsPerguntas;
     const virtual: ConjuntoExercicios = {
       id: "aleatorio",
-      titulo: "Teste aleatório",
+      titulo: m ? `Teste aleatório · Módulo ${m}` : "Teste aleatório · Todos",
       modulo: m ?? 0,
       descricao: "",
       exercicios: banco,
@@ -156,7 +165,7 @@ export default function Praticar({ conjuntoId, extra, ir }: { conjuntoId?: strin
         <p className="subtexto">
           {Math.min(TAMANHO_TESTE, banco.length)} perguntas sorteadas {m ? `do Módulo ${m}` : "de todos os módulos"}, com as opções baralhadas. Objetivo: 80% ou mais, como nas avaliações.
         </p>
-        <Sessao key={`aleatorio-${extra}`} conjunto={virtual} quantas={TAMANHO_TESTE} />
+        <Sessao key={`aleatorio-${extra}`} conjunto={virtual} quantas={TAMANHO_TESTE} tipo="aleatorio" ref={m ? `m${m}` : "todos"} />
       </div>
     );
   }
@@ -170,6 +179,8 @@ export default function Praticar({ conjuntoId, extra, ir }: { conjuntoId?: strin
         <Sessao
           key={conjunto.id}
           conjunto={conjunto}
+          tipo="treino"
+          ref={conjunto.id}
           aoTerminar={(certos) => registarExercicios(conjunto.id, certos)}
         />
       </div>
@@ -203,6 +214,14 @@ export default function Praticar({ conjuntoId, extra, ir }: { conjuntoId?: strin
     <div className="vista">
       <h1>Praticar</h1>
       <p className="subtexto">Exercícios de treino com dicas. Pede uma dica quando precisares: cada uma aponta o método, nunca a resposta. Em cada sessão, a ordem das perguntas e das opções é sorteada. Estes exercícios não são as avaliações.</p>
+      <button className="cartao-avaliacoes" onClick={() => ir("avaliacoes")}>
+        <span>
+          <span className="atalho-tipo">Oficial</span>
+          <strong>Avaliações das aulas</strong>
+          <small>3.2 (recuperação), 3.5 e exercícios de consolidação da 3.5. Corrigidas no servidor e registadas no teu progresso.</small>
+        </span>
+        <span className="seta" aria-hidden="true">›</span>
+      </button>
       <Cartao className="destaque teste-aleatorio">
         <h2>Teste aleatório</h2>
         <p className="subtexto">{TAMANHO_TESTE} perguntas sorteadas do banco de {todasAsPerguntas.length}, no formato das avaliações. Cada teste é diferente.</p>

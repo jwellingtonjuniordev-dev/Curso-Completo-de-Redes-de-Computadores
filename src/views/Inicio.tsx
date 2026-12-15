@@ -1,7 +1,5 @@
 import { Anel, Barra, Cartao, Selo } from "../components/ui";
 import {
-  aulasModulo3,
-  avaliacoes,
   conceitosAReforcar,
   conceitosDominados,
   modulos,
@@ -11,12 +9,15 @@ import {
 import { flashcards } from "../data/flashcards";
 import { conjuntos } from "../data/exercicios";
 import { cartoesSabidos, useProgresso, useSync } from "../lib/progresso";
+import { useEstadoCurso } from "../lib/estadoCurso";
+import Evolucao from "../components/Evolucao";
 
 export default function Inicio({ ir }: { ir: (r: string) => void }) {
   const progressoEstudo = useProgresso();
   const sync = useSync();
   const sabidos = cartoesSabidos(progressoEstudo);
   const melhores = progressoEstudo.exercicios;
+  const { aulas: aulasModulo3, avaliacoes } = useEstadoCurso();
 
   const concluidos = modulos.filter((m) => m.estado === "concluido").length;
   const aulasFeitas = aulasModulo3.filter((a) => a.estado === "concluido").length;
@@ -87,7 +88,7 @@ export default function Inicio({ ir }: { ir: (r: string) => void }) {
                 <div className="linha-avaliacao">
                   <strong>Aula {a.aula}</strong>
                   {a.percentagem !== undefined ? (
-                    <span className="resultado">{a.resultado} · {a.percentagem}%</span>
+                    <span className={`resultado ${a.percentagem < 80 ? "abaixo" : ""}`}>{a.resultado} · {a.percentagem}%</span>
                   ) : (
                     <Selo estado={a.estado} texto={a.nota} />
                   )}
@@ -96,8 +97,11 @@ export default function Inicio({ ir }: { ir: (r: string) => void }) {
               </li>
             ))}
           </ul>
+          <button className="botao largo" onClick={() => ir("avaliacoes")}>Fazer avaliações no site</button>
         </Cartao>
       </section>
+
+      <Evolucao progresso={progressoEstudo} ir={ir} />
 
       <section>
         <h2>O teu estudo neste site</h2>

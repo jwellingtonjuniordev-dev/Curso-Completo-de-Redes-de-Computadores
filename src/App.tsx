@@ -71,7 +71,10 @@ export default function App() {
         </nav>
       </header>
 
-      <main className="conteudo">{vista}</main>
+      <main className="conteudo">
+        {vista}
+        <p className="versao">Versão do site: {__VERSAO__}</p>
+      </main>
 
       <nav className="nav-inferior" aria-label="Secções">
         {separadores.map((s) => (

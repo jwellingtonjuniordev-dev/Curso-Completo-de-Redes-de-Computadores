@@ -11,6 +11,8 @@ import { conjuntos } from "../data/exercicios";
 import { cartoesSabidos, useProgresso, useSync } from "../lib/progresso";
 import { useEstadoCurso } from "../lib/estadoCurso";
 import Evolucao from "../components/Evolucao";
+import { avaliacoesOficiais } from "../data/avaliacoes";
+import { useAvaliacoes } from "../lib/avaliacoes";
 
 export default function Inicio({ ir }: { ir: (r: string) => void }) {
   const progressoEstudo = useProgresso();
@@ -18,6 +20,8 @@ export default function Inicio({ ir }: { ir: (r: string) => void }) {
   const sabidos = cartoesSabidos(progressoEstudo);
   const melhores = progressoEstudo.exercicios;
   const { aulas: aulasModulo3, avaliacoes } = useEstadoCurso();
+  const resultadosSite = useAvaliacoes().resultados;
+  const porFazer = avaliacoesOficiais.filter((a) => !resultadosSite[a.id]).length;
 
   const concluidos = modulos.filter((m) => m.estado === "concluido").length;
   const aulasFeitas = aulasModulo3.filter((a) => a.estado === "concluido").length;
@@ -45,6 +49,15 @@ export default function Inicio({ ir }: { ir: (r: string) => void }) {
           </div>
         </div>
       </section>
+
+      <button className="cartao-avaliacoes" onClick={() => ir("avaliacoes")}>
+        <span>
+          <span className="atalho-tipo">Novo · Oficial</span>
+          <strong>Fazer as avaliações no site</strong>
+          <small>{porFazer > 0 ? `${porFazer} por fazer: ` : ""}3.2 (recuperação), 3.4 (verificação), 3.5 e consolidação da 3.5.</small>
+        </span>
+        <span className="seta" aria-hidden="true">›</span>
+      </button>
 
       <section>
         <h2>Mapa do curso</h2>

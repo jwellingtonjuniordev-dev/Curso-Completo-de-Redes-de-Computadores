@@ -20,6 +20,11 @@ import {
   type PlanoRevisao,
   type RascunhoIA,
   type ResultadoIA,
+  textoParaChatIA,
+  corrigirComOllama,
+  guardarConfigOllama,
+  lerConfigOllama,
+  modelosOllama,
 } from "../lib/ia";
 import { criarCodigo, useProgresso, useSync } from "../lib/progresso";
 import { fluxosInfo } from "./Fluxos";
@@ -110,7 +115,7 @@ function Responder({ t, codigo, contexto, aoTerminar }: { t: TesteIA; codigo: st
           <p className="nota">Responde a todas as perguntas para pedires a correção.</p>
         ) : (
           <button className="botao largo" onClick={() => void submeter()} disabled={aEnviar}>
-            {aEnviar ? "A corrigir… (pode demorar uns segundos)" : "Corrigir com IA"}
+            {aEnviar ? "A corrigir… (pode demorar uns segundos)" : "Corrigir"}
           </button>
         )}
         {erro && <p className="mensagem erro">{erro}</p>}
@@ -162,11 +167,74 @@ function Responder({ t, codigo, contexto, aoTerminar }: { t: TesteIA; codigo: st
   );
 }
 
+/* ---------- Ollama ---------- */
+
+function PainelOllama({ t, r, aoAtualizar }: { t: TesteIA; r: ResultadoIA; aoAtualizar: () => void }) {
+  const [cfg, setCfg] = useState(lerConfigOllama);
+  const [modelos, setModelos] = useState<string[] | null>(null);
+  const [estado, setEstado] = useState<"" | "a-procurar" | "a-corrigir">("");
+  const [msg, setMsg] = useState<string | null>(null);
+
+  const procurar = async () => {
+    setEstado("a-procurar");
+    setMsg(null);
+    const m = await modelosOllama(cfg.url);
+    setEstado("");
+    if (!m) {
+      setMsg("Não encontrei o Ollama neste endereço. Confirma que está aberto e que permite este site (vê os passos em baixo).");
+      return;
+    }
+    setModelos(m);
+    if (!m.length) setMsg("O Ollama está ligado, mas não tem modelos. Instala um, por exemplo: ollama pull qwen2.5:7b");
+    else if (!m.includes(cfg.modelo)) setCfg({ ...cfg, modelo: m[0] });
+  };
+
+  const corrigir = async () => {
+    guardarConfigOllama(cfg);
+    setEstado("a-corrigir");
+    setMsg(null);
+    const res = await corrigirComOllama(t, r, cfg);
+    setEstado("");
+    if (res.ok) aoAtualizar();
+    else setMsg(res.erro);
+  };
+
+  return (
+    <details className="modelo ollama">
+      <summary>Corrigir no meu computador com o Ollama</summary>
+      <p className="nota">Se tens o Ollama instalado, um modelo grátis no teu PC corrige as respostas abertas. Nada passa pelo servidor do site.</p>
+      <label className="campo">
+        <span>Endereço do Ollama</span>
+        <input value={cfg.url} onChange={(e) => setCfg({ ...cfg, url: e.target.value })} />
+      </label>
+      {modelos && modelos.length > 0 && (
+        <label className="campo">
+          <span>Modelo</span>
+          <select value={cfg.modelo} onChange={(e) => setCfg({ ...cfg, modelo: e.target.value })}>
+            {modelos.map((m) => <option key={m} value={m}>{m}</option>)}
+          </select>
+        </label>
+      )}
+      <div className="acoes">
+        <button className="botao secundario" onClick={() => void procurar()} disabled={estado !== ""}>{estado === "a-procurar" ? "A procurar…" : "Ligar ao Ollama"}</button>
+        <button className="botao" onClick={() => void corrigir()} disabled={estado !== "" || !cfg.modelo}>{estado === "a-corrigir" ? "A corrigir… (pode demorar)" : "Corrigir abertas"}</button>
+      </div>
+      {msg && <p className="mensagem erro">{msg}</p>}
+      <p className="nota">
+        Primeira vez: instala o Ollama (ollama.com), corre <code>ollama pull qwen2.5:7b</code> e define a variável de ambiente <code>OLLAMA_ORIGINS</code> com o endereço deste site ({window.location.origin}) antes de abrir o Ollama. O navegador pode pedir autorização para aceder à rede local.
+      </p>
+    </details>
+  );
+}
+
 /* ---------- Resultado ---------- */
 
-function Resultado({ t, r, aoRepetir, ir }: { t: TesteIA; r: ResultadoIA; aoRepetir: () => void; ir: (rota: string) => void }) {
+function Resultado({ t, r, aoRepetir, aoAtualizar, ir }: { t: TesteIA; r: ResultadoIA; aoRepetir: () => void; aoAtualizar: () => void; ir: (rota: string) => void }) {
   const pct = pctIA(r);
   const semIa = Object.values(r.perguntas).some((c) => c.estado === "sem-ia");
+  const automatica = r.modo === "automatica" || r.modo === "ollama";
+  const origem = r.modo === "ollama" ? "Ollama" : r.modo === "automatica" ? "Automática" : "IA";
+  const [copiado, setCopiado] = useState(false);
   return (
     <>
       <Cartao className="resultado-final">
@@ -176,13 +244,33 @@ function Resultado({ t, r, aoRepetir, ir }: { t: TesteIA; r: ResultadoIA; aoRepe
         {r.resumo && <p>{r.resumo}</p>}
         {semIa && (
           <p className="nota">
-            {r.ia ? "" : "A correção com IA não estava disponível. "}
-            As respostas abertas não contam para a nota: compara-as com a resposta-modelo e os critérios.
+            Algumas respostas abertas não foram corrigidas e não contam para a nota: compara-as com a resposta-modelo e os critérios.
           </p>
         )}
         <p className="nota">Feito a {new Date(r.t).toLocaleString("pt-PT", { dateStyle: "short", timeStyle: "short" })}. Respostas certas valem 1 ponto e parciais meio ponto.</p>
         <button className="botao secundario largo" onClick={aoRepetir}>Fazer o teste outra vez</button>
       </Cartao>
+
+      {automatica && (
+        <Cartao className="destaque">
+          <h3>Correção sem custos</h3>
+          {r.modo === "ollama" ? (
+            <p>As respostas abertas foram corrigidas pelo Ollama no teu computador.</p>
+          ) : (
+            <p>As respostas abertas foram corrigidas por palavras-chave: o site procura as ideias da resposta-modelo no que escreveste. É uma correção aproximada.</p>
+          )}
+          <p>Para uma correção a sério, copia as respostas e cola-as no chat do curso: lá o Claude corrige-as e explica cada erro, sem custos extra.</p>
+          <button
+            className="botao largo"
+            onClick={() => {
+              void navigator.clipboard?.writeText(textoParaChatIA(t, r)).then(() => setCopiado(true));
+            }}
+          >
+            {copiado ? "Copiado! Cola no chat do curso" : "Copiar respostas para o chat do curso"}
+          </button>
+          <PainelOllama t={t} r={r} aoAtualizar={aoAtualizar} />
+        </Cartao>
+      )}
 
       {r.revisao.length > 0 && (
         <Cartao className="destaque">
@@ -212,13 +300,13 @@ function Resultado({ t, r, aoRepetir, ir }: { t: TesteIA; r: ResultadoIA; aoRepe
                 <>
                   <p>A tua resposta: <strong>{p.opcoes![c.escolhida]}</strong></p>
                   {c.estado !== "certa" && <p>Resposta certa: <strong>{p.opcoes![c.correta]}</strong></p>}
-                  {c.feedback && <p className="feedback-ia">{c.feedback}</p>}
+                  {c.feedback && <p className="feedback-ia" data-origem={origem}>{c.feedback}</p>}
                   {c.explicacao && <p className="nota">{c.explicacao}</p>}
                 </>
               ) : (
                 <>
                   <blockquote className="resposta-aluno">{c.resposta}</blockquote>
-                  {c.feedback && <p className="feedback-ia">{c.feedback}</p>}
+                  {c.feedback && <p className="feedback-ia" data-origem={origem}>{c.feedback}</p>}
                   {c.melhorar && <p><strong>A melhorar:</strong> {c.melhorar}</p>}
                   <details className="modelo" open={c.estado === "sem-ia"}>
                     <summary>Ver resposta-modelo e critérios</summary>
@@ -235,7 +323,7 @@ function Resultado({ t, r, aoRepetir, ir }: { t: TesteIA; r: ResultadoIA; aoRepe
           );
         })}
       </ol>
-      <p className="nota">O feedback é gerado por IA e pode ter erros. Se discordares, compara com a resposta-modelo ou pergunta no chat do curso.</p>
+      <p className="nota">{r.modo === "automatica" ? "A correção automática procura palavras-chave e pode falhar" : "O feedback é gerado por IA e pode ter erros"}. Se discordares, compara com a resposta-modelo ou pergunta no chat do curso.</p>
     </>
   );
 }
@@ -366,7 +454,7 @@ export default function TestesIA({ id, ir }: { id?: string; ir: (r: string) => v
             }}
           />
         ) : ultimo ? (
-          <Resultado t={t} r={ultimo} ir={ir} aoRepetir={() => setAResponder(true)} />
+          <Resultado key={`${ultimo.t}-${ultimo.modo}`} t={t} r={ultimo} ir={ir} aoRepetir={() => setAResponder(true)} aoAtualizar={() => setVersao((v) => v + 1)} />
         ) : (
           <Cartao className="destaque">
             <ul className="regras">
@@ -374,7 +462,7 @@ export default function TestesIA({ id, ir }: { id?: string; ir: (r: string) => v
               <li>Nas abertas, escreve por palavras tuas: a IA aceita formulações diferentes se a ideia estiver certa.</li>
               <li>Recebes feedback em cada resposta, com o que está bem, o que falta e porquê.</li>
               <li>Podes repetir o teste as vezes que quiseres. É treino: não substitui a avaliação oficial.</li>
-              {ia === false && <li>A correção com IA ainda não está ligada: as objetivas são corrigidas e as abertas mostram a resposta-modelo.</li>}
+              {ia === false && <li>Sem IA ligada, as abertas são corrigidas automaticamente por palavras-chave (aproximado). Depois podes copiar as respostas para o chat do curso e pedir uma correção completa.</li>}
             </ul>
             <button className="botao largo" onClick={() => setAResponder(true)}>Começar</button>
           </Cartao>
@@ -391,7 +479,7 @@ export default function TestesIA({ id, ir }: { id?: string; ir: (r: string) => v
       <p className="subtexto">
         Perguntas de escolha múltipla e de resposta aberta, por aula. A IA corrige as respostas escritas, explica cada erro e sugere o que rever com base nas tuas dificuldades.
       </p>
-      {ia === false && <p className="aviso-sync">A correção com IA ainda não está ligada no servidor. Podes fazer os testes: as objetivas são corrigidas e as abertas mostram a resposta-modelo.</p>}
+      {ia === false && <p className="aviso-sync">Modo sem custos: as respostas abertas são corrigidas automaticamente por palavras-chave, e podes copiá-las para o chat do curso para uma correção completa.</p>}
       {!sync.codigo && (
         <button className="aviso-sync" onClick={() => ir("sincronizar")}>Para fazer testes com IA precisas de um código de sincronização. Toca para criar ou ligar o teu →</button>
       )}

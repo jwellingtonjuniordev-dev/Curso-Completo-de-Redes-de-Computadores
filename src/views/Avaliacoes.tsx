@@ -130,7 +130,7 @@ function Correcao({ a, r, codigo, ir }: { a: AvaliacaoOficial; r: ResultadoAvali
               {!certa && c && (
                 <p>Resposta certa: <strong>{LETRAS[c.correta]}) {p.opcoes[c.correta]}</strong></p>
               )}
-              {!certa && exp?.explicacoes[p.id] && <p className="feedback-ia">{exp.explicacoes[p.id]}</p>}
+              {!certa && exp?.explicacoes[p.id] && <p className="feedback-ia" data-origem="IA">{exp.explicacoes[p.id]}</p>}
               {c?.explicacao && <p className="nota">{c.explicacao}</p>}
             </li>
           );

@@ -24,6 +24,8 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+# Com -File, "-Modelos a,b" chega como um so texto: separar pelas virgulas.
+$Modelos = @($Modelos | ForEach-Object { $_ -split "," } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 $Url = $Url.TrimEnd("/")
 $pasta = Split-Path -Parent $MyInvocation.MyCommand.Path
 $dados = Get-Content -Raw -Encoding UTF8 (Join-Path $pasta "ollama-casos.json") | ConvertFrom-Json

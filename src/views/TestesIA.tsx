@@ -185,7 +185,7 @@ function PainelOllama({ t, r, aoAtualizar }: { t: TesteIA; r: ResultadoIA; aoAtu
       return;
     }
     setModelos(m);
-    if (!m.length) setMsg("O Ollama está ligado, mas não tem modelos. Instala um, por exemplo: ollama pull qwen2.5:7b");
+    if (!m.length) setMsg("O Ollama está ligado, mas não tem modelos. Instala um, por exemplo: ollama pull qwen3:8b");
     else if (!m.includes(cfg.modelo)) setCfg({ ...cfg, modelo: m[0] });
   };
 
@@ -221,7 +221,7 @@ function PainelOllama({ t, r, aoAtualizar }: { t: TesteIA; r: ResultadoIA; aoAtu
       </div>
       {msg && <p className="mensagem erro">{msg}</p>}
       <p className="nota">
-        Primeira vez: instala o Ollama (ollama.com), corre <code>ollama pull qwen2.5:7b</code> e define a variável de ambiente <code>OLLAMA_ORIGINS</code> com o endereço deste site ({window.location.origin}) antes de abrir o Ollama. O navegador pode pedir autorização para aceder à rede local.
+        Primeira vez: instala o Ollama (ollama.com), corre <code>ollama pull qwen3:8b</code> e define a variável de ambiente <code>OLLAMA_ORIGINS</code> com o endereço deste site ({window.location.origin}) antes de abrir o Ollama. O navegador pode pedir autorização para aceder à rede local.
       </p>
     </details>
   );

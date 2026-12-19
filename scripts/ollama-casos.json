@@ -1,0 +1,710 @@
+{
+ "_nota": "Casos de teste da correção com Ollama. As instruções têm de ser iguais às de corrigirComOllama em src/lib/ia.ts. Gerado a partir de api/ia.ts e src/data/testes-ia.ts.",
+ "instrucoes": [
+  "És o tutor de um curso de Redes de Computadores. Corrige a resposta do aluno em português europeu, tratando-o por tu.",
+  "Aceita palavras diferentes se a ideia estiver certa. \"certa\" = cumpre todos os critérios; \"parcial\" = cumpre parte; \"errada\" = nenhum ou erro grave.",
+  "feedback: 2 a 3 frases com o que está bem, o que falta e porquê. melhorar: uma frase (vazia se estiver certa)."
+ ],
+ "casos": [
+  {
+   "teste": "ia-m1",
+   "pergunta": "a1",
+   "enunciado": "Explica, por palavras tuas, para que serve uma rede de computadores. Dá dois exemplos concretos de recursos que se partilham numa rede.",
+   "modelo": "Uma rede liga dispositivos para que possam comunicar e partilhar recursos. Por exemplo: partilhar uma impressora, aceder a ficheiros num servidor ou partilhar a ligação à Internet.",
+   "criterios": [
+    "Diz que a rede liga dispositivos para comunicarem",
+    "Refere a partilha de recursos",
+    "Dá dois exemplos concretos de recursos partilhados (impressora, ficheiros, Internet, aplicações…)"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "Uma rede liga dispositivos para que possam comunicar e partilhar recursos. Por exemplo: partilhar uma impressora, aceder a ficheiros num servidor ou partilhar a ligação à Internet.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-m1",
+   "pergunta": "a1",
+   "enunciado": "Explica, por palavras tuas, para que serve uma rede de computadores. Dá dois exemplos concretos de recursos que se partilham numa rede.",
+   "modelo": "Uma rede liga dispositivos para que possam comunicar e partilhar recursos. Por exemplo: partilhar uma impressora, aceder a ficheiros num servidor ou partilhar a ligação à Internet.",
+   "criterios": [
+    "Diz que a rede liga dispositivos para comunicarem",
+    "Refere a partilha de recursos",
+    "Dá dois exemplos concretos de recursos partilhados (impressora, ficheiros, Internet, aplicações…)"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "Camada 1 (Física). Confirmava olhando para as luzes da porta de rede, verificando o cabo e o ícone de rede, ou com ipconfig (\"Media disconnected\").",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-m1",
+   "pergunta": "a2",
+   "enunciado": "Uma clínica com 25 PCs quer guardar as fichas dos pacientes num só sítio e controlar quem lhes acede. Recomendas cliente-servidor ou peer-to-peer? Justifica.",
+   "modelo": "Cliente-servidor. Com 25 PCs e dados sensíveis, um servidor central guarda as fichas num só sítio, controla as permissões de cada utilizador e facilita as cópias de segurança.",
+   "criterios": [
+    "Escolhe cliente-servidor",
+    "Justifica com a centralização dos dados",
+    "Justifica com o controlo de acessos/segurança ou a gestão centralizada"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "Cliente-servidor. Com 25 PCs e dados sensíveis, um servidor central guarda as fichas num só sítio, controla as permissões de cada utilizador e facilita as cópias de segurança.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-m1",
+   "pergunta": "a2",
+   "enunciado": "Uma clínica com 25 PCs quer guardar as fichas dos pacientes num só sítio e controlar quem lhes acede. Recomendas cliente-servidor ou peer-to-peer? Justifica.",
+   "modelo": "Cliente-servidor. Com 25 PCs e dados sensíveis, um servidor central guarda as fichas num só sítio, controla as permissões de cada utilizador e facilita as cópias de segurança.",
+   "criterios": [
+    "Escolhe cliente-servidor",
+    "Justifica com a centralização dos dados",
+    "Justifica com o controlo de acessos/segurança ou a gestão centralizada"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "A camada de Transporte leva os dados de uma aplicação até à aplicação do outro lado: divide-os em segmentos, usa portas para identificar as aplicações e, no caso do TCP, garante a entrega e a ordem. Os protocolos são o TCP e o UDP.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-m1",
+   "pergunta": "a2",
+   "enunciado": "Uma clínica com 25 PCs quer guardar as fichas dos pacientes num só sítio e controlar quem lhes acede. Recomendas cliente-servidor ou peer-to-peer? Justifica.",
+   "modelo": "Cliente-servidor. Com 25 PCs e dados sensíveis, um servidor central guarda as fichas num só sítio, controla as permissões de cada utilizador e facilita as cópias de segurança.",
+   "criterios": [
+    "Escolhe cliente-servidor",
+    "Justifica com a centralização dos dados",
+    "Justifica com o controlo de acessos/segurança ou a gestão centralizada"
+   ],
+   "tipo": "incompleta",
+   "resposta": "Cliente-servidor.",
+   "esperado": "parcial"
+  },
+  {
+   "teste": "ia-m1",
+   "pergunta": "a3",
+   "enunciado": "Qual é a diferença entre uma LAN e uma WAN? Indica um exemplo de cada.",
+   "modelo": "Uma LAN cobre uma área pequena (casa, escritório, escola) e normalmente pertence a quem a usa. Uma WAN liga redes em locais distantes (cidades, países), muitas vezes através de um operador. Ex.: a rede de uma sala de aula (LAN) e a ligação entre as lojas de uma cadeia em várias cidades ou a Internet (WAN).",
+   "criterios": [
+    "Distingue pela área geográfica coberta",
+    "Dá um exemplo correto de LAN",
+    "Dá um exemplo correto de WAN"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "Uma LAN cobre uma área pequena (casa, escritório, escola) e normalmente pertence a quem a usa. Uma WAN liga redes em locais distantes (cidades, países), muitas vezes através de um operador. Ex.: a rede de uma sala de aula (LAN) e a ligação entre as lojas de uma cadeia em várias cidades ou a Internet (WAN).",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-m1",
+   "pergunta": "a3",
+   "enunciado": "Qual é a diferença entre uma LAN e uma WAN? Indica um exemplo de cada.",
+   "modelo": "Uma LAN cobre uma área pequena (casa, escritório, escola) e normalmente pertence a quem a usa. Uma WAN liga redes em locais distantes (cidades, países), muitas vezes através de um operador. Ex.: a rede de uma sala de aula (LAN) e a ligação entre as lojas de uma cadeia em várias cidades ou a Internet (WAN).",
+   "criterios": [
+    "Distingue pela área geográfica coberta",
+    "Dá um exemplo correto de LAN",
+    "Dá um exemplo correto de WAN"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "O TCP/IP foi construído a partir dos protocolos que já funcionavam na Internet e é o que se usa na prática. O OSI é um modelo teórico de 7 camadas, mais detalhado, usado para ensinar, comparar e diagnosticar.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-m2",
+   "pergunta": "a1",
+   "enunciado": "Explica a diferença entre full-duplex e half-duplex e dá um exemplo do dia a dia para cada um.",
+   "modelo": "Em full-duplex os dois lados enviam e recebem ao mesmo tempo, como numa chamada telefónica. Em half-duplex só um lado transmite de cada vez, como num walkie-talkie.",
+   "criterios": [
+    "Full-duplex: enviar e receber em simultâneo",
+    "Half-duplex: um de cada vez, nos dois sentidos",
+    "Um exemplo adequado para cada um"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "Em full-duplex os dois lados enviam e recebem ao mesmo tempo, como numa chamada telefónica. Em half-duplex só um lado transmite de cada vez, como num walkie-talkie.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-m2",
+   "pergunta": "a1",
+   "enunciado": "Explica a diferença entre full-duplex e half-duplex e dá um exemplo do dia a dia para cada um.",
+   "modelo": "Em full-duplex os dois lados enviam e recebem ao mesmo tempo, como numa chamada telefónica. Em half-duplex só um lado transmite de cada vez, como num walkie-talkie.",
+   "criterios": [
+    "Full-duplex: enviar e receber em simultâneo",
+    "Half-duplex: um de cada vez, nos dois sentidos",
+    "Um exemplo adequado para cada um"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "O TCP é orientado à ligação (estabelece a ligação antes de enviar) e garante a entrega e a ordem com confirmações; o UDP não estabelece ligação nem confirma, por isso é mais leve e rápido. TCP: páginas web, email, transferência de ficheiros. UDP: DNS, streaming em direto, chamadas de voz, jogos.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-m2",
+   "pergunta": "a2",
+   "enunciado": "Uma fábrica precisa de ligar dois armazéns a 400 m de distância, perto de máquinas com motores elétricos. Que meio de transmissão escolhes e porquê?",
+   "modelo": "Fibra ótica. Passa largamente os 100 m do UTP e, como usa luz, não sofre interferência eletromagnética dos motores.",
+   "criterios": [
+    "Escolhe fibra ótica",
+    "Refere a distância (acima dos 100 m do UTP)",
+    "Refere a imunidade a interferência eletromagnética"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "Fibra ótica. Passa largamente os 100 m do UTP e, como usa luz, não sofre interferência eletromagnética dos motores.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-m2",
+   "pergunta": "a2",
+   "enunciado": "Uma fábrica precisa de ligar dois armazéns a 400 m de distância, perto de máquinas com motores elétricos. Que meio de transmissão escolhes e porquê?",
+   "modelo": "Fibra ótica. Passa largamente os 100 m do UTP e, como usa luz, não sofre interferência eletromagnética dos motores.",
+   "criterios": [
+    "Escolhe fibra ótica",
+    "Refere a distância (acima dos 100 m do UTP)",
+    "Refere a imunidade a interferência eletromagnética"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "A camada Internet trata do endereçamento lógico e do encaminhamento dos pacotes entre redes diferentes, até ao destino. O protocolo principal é o IP (com ICMP como apoio).",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-m2",
+   "pergunta": "a2",
+   "enunciado": "Uma fábrica precisa de ligar dois armazéns a 400 m de distância, perto de máquinas com motores elétricos. Que meio de transmissão escolhes e porquê?",
+   "modelo": "Fibra ótica. Passa largamente os 100 m do UTP e, como usa luz, não sofre interferência eletromagnética dos motores.",
+   "criterios": [
+    "Escolhe fibra ótica",
+    "Refere a distância (acima dos 100 m do UTP)",
+    "Refere a imunidade a interferência eletromagnética"
+   ],
+   "tipo": "incompleta",
+   "resposta": "Fibra ótica, porque chega mais longe.",
+   "esperado": "parcial"
+  },
+  {
+   "teste": "ia-m2",
+   "pergunta": "a3",
+   "enunciado": "Em casa, o equipamento do operador costuma chamar-se \"router\". Que funções diferentes estão juntas nessa caixa?",
+   "modelo": "Junta várias funções: router (liga a rede de casa à Internet e faz NAT), switch (portas com cabo para a LAN), access point (Wi-Fi) e modem/ONT (converte o sinal da linha do operador). Muitas vezes também faz de servidor DHCP e de firewall.",
+   "criterios": [
+    "Router",
+    "Switch",
+    "Access point / Wi-Fi",
+    "Modem ou ONT (DHCP e firewall são extra)"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "Junta várias funções: router (liga a rede de casa à Internet e faz NAT), switch (portas com cabo para a LAN), access point (Wi-Fi) e modem/ONT (converte o sinal da linha do operador). Muitas vezes também faz de servidor DHCP e de firewall.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-m2",
+   "pergunta": "a3",
+   "enunciado": "Em casa, o equipamento do operador costuma chamar-se \"router\". Que funções diferentes estão juntas nessa caixa?",
+   "modelo": "Junta várias funções: router (liga a rede de casa à Internet e faz NAT), switch (portas com cabo para a LAN), access point (Wi-Fi) e modem/ONT (converte o sinal da linha do operador). Muitas vezes também faz de servidor DHCP e de firewall.",
+   "criterios": [
+    "Router",
+    "Switch",
+    "Access point / Wi-Fi",
+    "Modem ou ONT (DHCP e firewall são extra)"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "Encapsular é cada camada acrescentar o seu cabeçalho aos dados que recebe da camada de cima, antes de os passar para baixo. É como pôr uma carta num envelope, depois numa caixa com a morada e depois num camião: cada embalagem tem a informação que aquela etapa precisa.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-31",
+   "pergunta": "a1",
+   "enunciado": "Para que serve dividir a comunicação em camadas? Dá duas vantagens.",
+   "modelo": "Dividir em camadas separa um problema grande em partes mais simples. Vantagens: cada fabricante pode desenvolver uma camada sem mexer nas outras (interoperabilidade), e o diagnóstico de avarias faz-se camada a camada.",
+   "criterios": [
+    "Ideia de dividir um problema complexo em partes",
+    "Pelo menos duas vantagens (interoperabilidade/normalização, diagnóstico, ensino, desenvolvimento independente)"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "Dividir em camadas separa um problema grande em partes mais simples. Vantagens: cada fabricante pode desenvolver uma camada sem mexer nas outras (interoperabilidade), e o diagnóstico de avarias faz-se camada a camada.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-31",
+   "pergunta": "a1",
+   "enunciado": "Para que serve dividir a comunicação em camadas? Dá duas vantagens.",
+   "modelo": "Dividir em camadas separa um problema grande em partes mais simples. Vantagens: cada fabricante pode desenvolver uma camada sem mexer nas outras (interoperabilidade), e o diagnóstico de avarias faz-se camada a camada.",
+   "criterios": [
+    "Ideia de dividir um problema complexo em partes",
+    "Pelo menos duas vantagens (interoperabilidade/normalização, diagnóstico, ensino, desenvolvimento independente)"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "O router retira a trama (cabeçalho de camada 2) e cria uma nova com os MAC da ligação seguinte, porque os MAC só valem dentro de cada rede local. O cabeçalho IP mantém os endereços de origem e destino de ponta a ponta (sem NAT), porque identificam os extremos da comunicação.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-31",
+   "pergunta": "a2",
+   "enunciado": "Um utilizador diz que o cabo de rede está desligado. Em que camada OSI está o problema e como o confirmarias?",
+   "modelo": "Camada 1 (Física). Confirmava olhando para as luzes da porta de rede, verificando o cabo e o ícone de rede, ou com ipconfig (\"Media disconnected\").",
+   "criterios": [
+    "Identifica a camada Física (1)",
+    "Indica uma forma concreta de confirmar (luzes, cabo, ipconfig, estado do adaptador)"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "Camada 1 (Física). Confirmava olhando para as luzes da porta de rede, verificando o cabo e o ícone de rede, ou com ipconfig (\"Media disconnected\").",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-31",
+   "pergunta": "a2",
+   "enunciado": "Um utilizador diz que o cabo de rede está desligado. Em que camada OSI está o problema e como o confirmarias?",
+   "modelo": "Camada 1 (Física). Confirmava olhando para as luzes da porta de rede, verificando o cabo e o ícone de rede, ou com ipconfig (\"Media disconnected\").",
+   "criterios": [
+    "Identifica a camada Física (1)",
+    "Indica uma forma concreta de confirmar (luzes, cabo, ipconfig, estado do adaptador)"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "A placa recebe os bits (camada 1) e monta a trama; a camada 2 verifica o FCS e o MAC de destino e retira o cabeçalho de trama; a camada 3 vê o IP de destino e retira o cabeçalho IP; a camada 4 usa a porta (ex.: TCP 443) para entregar à aplicação certa e reordena os segmentos; finalmente o navegador recebe os dados HTTP e mostra a página.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-31",
+   "pergunta": "a3",
+   "enunciado": "Descreve a função da camada de Transporte e indica os dois protocolos mais conhecidos desta camada.",
+   "modelo": "A camada de Transporte leva os dados de uma aplicação até à aplicação do outro lado: divide-os em segmentos, usa portas para identificar as aplicações e, no caso do TCP, garante a entrega e a ordem. Os protocolos são o TCP e o UDP.",
+   "criterios": [
+    "Comunicação fim a fim entre aplicações / uso de portas",
+    "Segmentação ou controlo de entrega/fluxo",
+    "Indica TCP e UDP"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "A camada de Transporte leva os dados de uma aplicação até à aplicação do outro lado: divide-os em segmentos, usa portas para identificar as aplicações e, no caso do TCP, garante a entrega e a ordem. Os protocolos são o TCP e o UDP.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-31",
+   "pergunta": "a3",
+   "enunciado": "Descreve a função da camada de Transporte e indica os dois protocolos mais conhecidos desta camada.",
+   "modelo": "A camada de Transporte leva os dados de uma aplicação até à aplicação do outro lado: divide-os em segmentos, usa portas para identificar as aplicações e, no caso do TCP, garante a entrega e a ordem. Os protocolos são o TCP e o UDP.",
+   "criterios": [
+    "Comunicação fim a fim entre aplicações / uso de portas",
+    "Segmentação ou controlo de entrega/fluxo",
+    "Indica TCP e UDP"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "O PC consulta a tabela ARP. Se não tiver o MAC, envia um pedido ARP em broadcast (\"quem tem o IP X?\"). Todos recebem, mas só o PC com esse IP responde em unicast com o seu MAC. O PC guarda a resposta na tabela ARP e envia a trama.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-31",
+   "pergunta": "a3",
+   "enunciado": "Descreve a função da camada de Transporte e indica os dois protocolos mais conhecidos desta camada.",
+   "modelo": "A camada de Transporte leva os dados de uma aplicação até à aplicação do outro lado: divide-os em segmentos, usa portas para identificar as aplicações e, no caso do TCP, garante a entrega e a ordem. Os protocolos são o TCP e o UDP.",
+   "criterios": [
+    "Comunicação fim a fim entre aplicações / uso de portas",
+    "Segmentação ou controlo de entrega/fluxo",
+    "Indica TCP e UDP"
+   ],
+   "tipo": "incompleta",
+   "resposta": "Usa TCP e UDP.",
+   "esperado": "parcial"
+  },
+  {
+   "teste": "ia-32",
+   "pergunta": "a1",
+   "enunciado": "Porque é que se diz que o TCP/IP é o modelo \"prático\" e o OSI é o modelo \"de referência\"?",
+   "modelo": "O TCP/IP foi construído a partir dos protocolos que já funcionavam na Internet e é o que se usa na prática. O OSI é um modelo teórico de 7 camadas, mais detalhado, usado para ensinar, comparar e diagnosticar.",
+   "criterios": [
+    "TCP/IP: baseado em protocolos reais, é o que a Internet usa",
+    "OSI: modelo teórico/de referência, mais detalhado (7 camadas), útil para ensinar e diagnosticar"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "O TCP/IP foi construído a partir dos protocolos que já funcionavam na Internet e é o que se usa na prática. O OSI é um modelo teórico de 7 camadas, mais detalhado, usado para ensinar, comparar e diagnosticar.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-32",
+   "pergunta": "a1",
+   "enunciado": "Porque é que se diz que o TCP/IP é o modelo \"prático\" e o OSI é o modelo \"de referência\"?",
+   "modelo": "O TCP/IP foi construído a partir dos protocolos que já funcionavam na Internet e é o que se usa na prática. O OSI é um modelo teórico de 7 camadas, mais detalhado, usado para ensinar, comparar e diagnosticar.",
+   "criterios": [
+    "TCP/IP: baseado em protocolos reais, é o que a Internet usa",
+    "OSI: modelo teórico/de referência, mais detalhado (7 camadas), útil para ensinar e diagnosticar"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "Porque seguem os mesmos protocolos: regras normalizadas sobre o formato das mensagens, a ordem em que se trocam e o que fazer ao receber cada uma. Se ambos cumprem a norma, entendem-se, seja qual for o fabricante.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-32",
+   "pergunta": "a2",
+   "enunciado": "Compara TCP e UDP: diz duas diferenças e um exemplo de serviço que usa cada um.",
+   "modelo": "O TCP é orientado à ligação (estabelece a ligação antes de enviar) e garante a entrega e a ordem com confirmações; o UDP não estabelece ligação nem confirma, por isso é mais leve e rápido. TCP: páginas web, email, transferência de ficheiros. UDP: DNS, streaming em direto, chamadas de voz, jogos.",
+   "criterios": [
+    "Diferença na ligação (orientado/não orientado à ligação)",
+    "Diferença na fiabilidade (confirmação/reenvio) ou na velocidade/overhead",
+    "Um exemplo correto de serviço TCP",
+    "Um exemplo correto de serviço UDP"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "O TCP é orientado à ligação (estabelece a ligação antes de enviar) e garante a entrega e a ordem com confirmações; o UDP não estabelece ligação nem confirma, por isso é mais leve e rápido. TCP: páginas web, email, transferência de ficheiros. UDP: DNS, streaming em direto, chamadas de voz, jogos.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-32",
+   "pergunta": "a2",
+   "enunciado": "Compara TCP e UDP: diz duas diferenças e um exemplo de serviço que usa cada um.",
+   "modelo": "O TCP é orientado à ligação (estabelece a ligação antes de enviar) e garante a entrega e a ordem com confirmações; o UDP não estabelece ligação nem confirma, por isso é mais leve e rápido. TCP: páginas web, email, transferência de ficheiros. UDP: DNS, streaming em direto, chamadas de voz, jogos.",
+   "criterios": [
+    "Diferença na ligação (orientado/não orientado à ligação)",
+    "Diferença na fiabilidade (confirmação/reenvio) ou na velocidade/overhead",
+    "Um exemplo correto de serviço TCP",
+    "Um exemplo correto de serviço UDP"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "O switch decide com o endereço MAC de destino da trama (camada 2), usando a tabela MAC. O router decide com o endereço IP de destino do pacote (camada 3), usando a tabela de encaminhamento.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-32",
+   "pergunta": "a2",
+   "enunciado": "Compara TCP e UDP: diz duas diferenças e um exemplo de serviço que usa cada um.",
+   "modelo": "O TCP é orientado à ligação (estabelece a ligação antes de enviar) e garante a entrega e a ordem com confirmações; o UDP não estabelece ligação nem confirma, por isso é mais leve e rápido. TCP: páginas web, email, transferência de ficheiros. UDP: DNS, streaming em direto, chamadas de voz, jogos.",
+   "criterios": [
+    "Diferença na ligação (orientado/não orientado à ligação)",
+    "Diferença na fiabilidade (confirmação/reenvio) ou na velocidade/overhead",
+    "Um exemplo correto de serviço TCP",
+    "Um exemplo correto de serviço UDP"
+   ],
+   "tipo": "incompleta",
+   "resposta": "O TCP é mais fiável e o UDP é mais rápido.",
+   "esperado": "parcial"
+  },
+  {
+   "teste": "ia-32",
+   "pergunta": "a3",
+   "enunciado": "Descreve o que faz a camada Internet do modelo TCP/IP e indica o protocolo principal.",
+   "modelo": "A camada Internet trata do endereçamento lógico e do encaminhamento dos pacotes entre redes diferentes, até ao destino. O protocolo principal é o IP (com ICMP como apoio).",
+   "criterios": [
+    "Endereçamento lógico (IP)",
+    "Encaminhamento entre redes",
+    "Indica o IP como protocolo principal"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "A camada Internet trata do endereçamento lógico e do encaminhamento dos pacotes entre redes diferentes, até ao destino. O protocolo principal é o IP (com ICMP como apoio).",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-32",
+   "pergunta": "a3",
+   "enunciado": "Descreve o que faz a camada Internet do modelo TCP/IP e indica o protocolo principal.",
+   "modelo": "A camada Internet trata do endereçamento lógico e do encaminhamento dos pacotes entre redes diferentes, até ao destino. O protocolo principal é o IP (com ICMP como apoio).",
+   "criterios": [
+    "Endereçamento lógico (IP)",
+    "Encaminhamento entre redes",
+    "Indica o IP como protocolo principal"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "A máscara indica que parte do endereço é rede e que parte é host. Em 10.0.5.20 com 255.255.255.0, os três primeiros octetos (10.0.5) são a rede e o último (20) é o host; a rede é 10.0.5.0.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-33",
+   "pergunta": "a1",
+   "enunciado": "Explica o que é o encapsulamento, usando uma analogia do dia a dia.",
+   "modelo": "Encapsular é cada camada acrescentar o seu cabeçalho aos dados que recebe da camada de cima, antes de os passar para baixo. É como pôr uma carta num envelope, depois numa caixa com a morada e depois num camião: cada embalagem tem a informação que aquela etapa precisa.",
+   "criterios": [
+    "Cada camada acrescenta o seu cabeçalho (e a camada 2 um trailer)",
+    "Dados passam de cima para baixo",
+    "Analogia coerente"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "Encapsular é cada camada acrescentar o seu cabeçalho aos dados que recebe da camada de cima, antes de os passar para baixo. É como pôr uma carta num envelope, depois numa caixa com a morada e depois num camião: cada embalagem tem a informação que aquela etapa precisa.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-33",
+   "pergunta": "a1",
+   "enunciado": "Explica o que é o encapsulamento, usando uma analogia do dia a dia.",
+   "modelo": "Encapsular é cada camada acrescentar o seu cabeçalho aos dados que recebe da camada de cima, antes de os passar para baixo. É como pôr uma carta num envelope, depois numa caixa com a morada e depois num camião: cada embalagem tem a informação que aquela etapa precisa.",
+   "criterios": [
+    "Cada camada acrescenta o seu cabeçalho (e a camada 2 um trailer)",
+    "Dados passam de cima para baixo",
+    "Analogia coerente"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "Aplica a máscara /24 ao seu IP e ao destino: a sua rede é 10.0.5.0 e a do destino é 10.0.6.0. São diferentes, logo o destino é remoto: envia o pacote ao gateway predefinido (descobrindo o MAC do gateway por ARP), e o router encaminha-o.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-33",
+   "pergunta": "a2",
+   "enunciado": "Quando um pacote passa por um router, que cabeçalho é trocado e qual se mantém igual de ponta a ponta? Explica porquê.",
+   "modelo": "O router retira a trama (cabeçalho de camada 2) e cria uma nova com os MAC da ligação seguinte, porque os MAC só valem dentro de cada rede local. O cabeçalho IP mantém os endereços de origem e destino de ponta a ponta (sem NAT), porque identificam os extremos da comunicação.",
+   "criterios": [
+    "O cabeçalho de camada 2 / MAC é trocado em cada salto",
+    "O cabeçalho IP / endereços IP mantêm-se",
+    "Justificação: MAC é local a cada ligação, IP identifica origem e destino finais"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "O router retira a trama (cabeçalho de camada 2) e cria uma nova com os MAC da ligação seguinte, porque os MAC só valem dentro de cada rede local. O cabeçalho IP mantém os endereços de origem e destino de ponta a ponta (sem NAT), porque identificam os extremos da comunicação.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-33",
+   "pergunta": "a2",
+   "enunciado": "Quando um pacote passa por um router, que cabeçalho é trocado e qual se mantém igual de ponta a ponta? Explica porquê.",
+   "modelo": "O router retira a trama (cabeçalho de camada 2) e cria uma nova com os MAC da ligação seguinte, porque os MAC só valem dentro de cada rede local. O cabeçalho IP mantém os endereços de origem e destino de ponta a ponta (sem NAT), porque identificam os extremos da comunicação.",
+   "criterios": [
+    "O cabeçalho de camada 2 / MAC é trocado em cada salto",
+    "O cabeçalho IP / endereços IP mantêm-se",
+    "Justificação: MAC é local a cada ligação, IP identifica origem e destino finais"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "Dos 256 endereços, o primeiro (todos os bits de host a 0) é o endereço da rede e o último (todos a 1) é o broadcast. Nenhum dos dois pode ser dado a um host, sobram 254 (2^8 − 2).",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-33",
+   "pergunta": "a2",
+   "enunciado": "Quando um pacote passa por um router, que cabeçalho é trocado e qual se mantém igual de ponta a ponta? Explica porquê.",
+   "modelo": "O router retira a trama (cabeçalho de camada 2) e cria uma nova com os MAC da ligação seguinte, porque os MAC só valem dentro de cada rede local. O cabeçalho IP mantém os endereços de origem e destino de ponta a ponta (sem NAT), porque identificam os extremos da comunicação.",
+   "criterios": [
+    "O cabeçalho de camada 2 / MAC é trocado em cada salto",
+    "O cabeçalho IP / endereços IP mantêm-se",
+    "Justificação: MAC é local a cada ligação, IP identifica origem e destino finais"
+   ],
+   "tipo": "incompleta",
+   "resposta": "O cabeçalho MAC é trocado em cada router.",
+   "esperado": "parcial"
+  },
+  {
+   "teste": "ia-33",
+   "pergunta": "a3",
+   "enunciado": "Descreve o desencapsulamento no computador que recebe uma página web, da camada física até à aplicação.",
+   "modelo": "A placa recebe os bits (camada 1) e monta a trama; a camada 2 verifica o FCS e o MAC de destino e retira o cabeçalho de trama; a camada 3 vê o IP de destino e retira o cabeçalho IP; a camada 4 usa a porta (ex.: TCP 443) para entregar à aplicação certa e reordena os segmentos; finalmente o navegador recebe os dados HTTP e mostra a página.",
+   "criterios": [
+    "Ordem de baixo para cima",
+    "Cada camada lê e retira o seu cabeçalho",
+    "Menciona MAC, IP e porta em camadas corretas",
+    "Termina na aplicação (navegador)"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "A placa recebe os bits (camada 1) e monta a trama; a camada 2 verifica o FCS e o MAC de destino e retira o cabeçalho de trama; a camada 3 vê o IP de destino e retira o cabeçalho IP; a camada 4 usa a porta (ex.: TCP 443) para entregar à aplicação certa e reordena os segmentos; finalmente o navegador recebe os dados HTTP e mostra a página.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-33",
+   "pergunta": "a3",
+   "enunciado": "Descreve o desencapsulamento no computador que recebe uma página web, da camada física até à aplicação.",
+   "modelo": "A placa recebe os bits (camada 1) e monta a trama; a camada 2 verifica o FCS e o MAC de destino e retira o cabeçalho de trama; a camada 3 vê o IP de destino e retira o cabeçalho IP; a camada 4 usa a porta (ex.: TCP 443) para entregar à aplicação certa e reordena os segmentos; finalmente o navegador recebe os dados HTTP e mostra a página.",
+   "criterios": [
+    "Ordem de baixo para cima",
+    "Cada camada lê e retira o seu cabeçalho",
+    "Menciona MAC, IP e porta em camadas corretas",
+    "Termina na aplicação (navegador)"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "Uma rede liga dispositivos para que possam comunicar e partilhar recursos. Por exemplo: partilhar uma impressora, aceder a ficheiros num servidor ou partilhar a ligação à Internet.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-34",
+   "pergunta": "a1",
+   "enunciado": "Um PC quer enviar dados para outro PC da mesma rede e só sabe o IP dele. Explica, passo a passo, como descobre o endereço MAC.",
+   "modelo": "O PC consulta a tabela ARP. Se não tiver o MAC, envia um pedido ARP em broadcast (\"quem tem o IP X?\"). Todos recebem, mas só o PC com esse IP responde em unicast com o seu MAC. O PC guarda a resposta na tabela ARP e envia a trama.",
+   "criterios": [
+    "Consulta primeiro a tabela/cache ARP",
+    "Pedido ARP em broadcast",
+    "Resposta do dono do IP com o MAC (unicast)",
+    "Guarda na cache e envia"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "O PC consulta a tabela ARP. Se não tiver o MAC, envia um pedido ARP em broadcast (\"quem tem o IP X?\"). Todos recebem, mas só o PC com esse IP responde em unicast com o seu MAC. O PC guarda a resposta na tabela ARP e envia a trama.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-34",
+   "pergunta": "a1",
+   "enunciado": "Um PC quer enviar dados para outro PC da mesma rede e só sabe o IP dele. Explica, passo a passo, como descobre o endereço MAC.",
+   "modelo": "O PC consulta a tabela ARP. Se não tiver o MAC, envia um pedido ARP em broadcast (\"quem tem o IP X?\"). Todos recebem, mas só o PC com esse IP responde em unicast com o seu MAC. O PC guarda a resposta na tabela ARP e envia a trama.",
+   "criterios": [
+    "Consulta primeiro a tabela/cache ARP",
+    "Pedido ARP em broadcast",
+    "Resposta do dono do IP com o MAC (unicast)",
+    "Guarda na cache e envia"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "Cliente-servidor. Com 25 PCs e dados sensíveis, um servidor central guarda as fichas num só sítio, controla as permissões de cada utilizador e facilita as cópias de segurança.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-34",
+   "pergunta": "a1",
+   "enunciado": "Um PC quer enviar dados para outro PC da mesma rede e só sabe o IP dele. Explica, passo a passo, como descobre o endereço MAC.",
+   "modelo": "O PC consulta a tabela ARP. Se não tiver o MAC, envia um pedido ARP em broadcast (\"quem tem o IP X?\"). Todos recebem, mas só o PC com esse IP responde em unicast com o seu MAC. O PC guarda a resposta na tabela ARP e envia a trama.",
+   "criterios": [
+    "Consulta primeiro a tabela/cache ARP",
+    "Pedido ARP em broadcast",
+    "Resposta do dono do IP com o MAC (unicast)",
+    "Guarda na cache e envia"
+   ],
+   "tipo": "incompleta",
+   "resposta": "Envia um pedido ARP em broadcast a perguntar quem tem aquele IP.",
+   "esperado": "parcial"
+  },
+  {
+   "teste": "ia-34",
+   "pergunta": "a2",
+   "enunciado": "Porque é que dois dispositivos de fabricantes diferentes conseguem comunicar? Usa a palavra \"protocolo\" na resposta.",
+   "modelo": "Porque seguem os mesmos protocolos: regras normalizadas sobre o formato das mensagens, a ordem em que se trocam e o que fazer ao receber cada uma. Se ambos cumprem a norma, entendem-se, seja qual for o fabricante.",
+   "criterios": [
+    "Define protocolo como conjunto de regras",
+    "Liga a normalização/regras comuns à interoperabilidade entre fabricantes"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "Porque seguem os mesmos protocolos: regras normalizadas sobre o formato das mensagens, a ordem em que se trocam e o que fazer ao receber cada uma. Se ambos cumprem a norma, entendem-se, seja qual for o fabricante.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-34",
+   "pergunta": "a2",
+   "enunciado": "Porque é que dois dispositivos de fabricantes diferentes conseguem comunicar? Usa a palavra \"protocolo\" na resposta.",
+   "modelo": "Porque seguem os mesmos protocolos: regras normalizadas sobre o formato das mensagens, a ordem em que se trocam e o que fazer ao receber cada uma. Se ambos cumprem a norma, entendem-se, seja qual for o fabricante.",
+   "criterios": [
+    "Define protocolo como conjunto de regras",
+    "Liga a normalização/regras comuns à interoperabilidade entre fabricantes"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "Uma LAN cobre uma área pequena (casa, escritório, escola) e normalmente pertence a quem a usa. Uma WAN liga redes em locais distantes (cidades, países), muitas vezes através de um operador. Ex.: a rede de uma sala de aula (LAN) e a ligação entre as lojas de uma cadeia em várias cidades ou a Internet (WAN).",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-34",
+   "pergunta": "a3",
+   "enunciado": "Qual é a diferença entre o que o switch usa para decidir e o que o router usa para decidir?",
+   "modelo": "O switch decide com o endereço MAC de destino da trama (camada 2), usando a tabela MAC. O router decide com o endereço IP de destino do pacote (camada 3), usando a tabela de encaminhamento.",
+   "criterios": [
+    "Switch: MAC de destino / tabela MAC / camada 2",
+    "Router: IP de destino / tabela de encaminhamento / camada 3"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "O switch decide com o endereço MAC de destino da trama (camada 2), usando a tabela MAC. O router decide com o endereço IP de destino do pacote (camada 3), usando a tabela de encaminhamento.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-34",
+   "pergunta": "a3",
+   "enunciado": "Qual é a diferença entre o que o switch usa para decidir e o que o router usa para decidir?",
+   "modelo": "O switch decide com o endereço MAC de destino da trama (camada 2), usando a tabela MAC. O router decide com o endereço IP de destino do pacote (camada 3), usando a tabela de encaminhamento.",
+   "criterios": [
+    "Switch: MAC de destino / tabela MAC / camada 2",
+    "Router: IP de destino / tabela de encaminhamento / camada 3"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "Em full-duplex os dois lados enviam e recebem ao mesmo tempo, como numa chamada telefónica. Em half-duplex só um lado transmite de cada vez, como num walkie-talkie.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-35",
+   "pergunta": "a1",
+   "enunciado": "Para que serve a máscara de sub-rede? Explica usando o exemplo 10.0.5.20 com a máscara 255.255.255.0.",
+   "modelo": "A máscara indica que parte do endereço é rede e que parte é host. Em 10.0.5.20 com 255.255.255.0, os três primeiros octetos (10.0.5) são a rede e o último (20) é o host; a rede é 10.0.5.0.",
+   "criterios": [
+    "Separa a parte de rede da parte de host",
+    "Aplica ao exemplo: 10.0.5 rede, 20 host",
+    "Endereço de rede 10.0.5.0 (ou equivalente)"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "A máscara indica que parte do endereço é rede e que parte é host. Em 10.0.5.20 com 255.255.255.0, os três primeiros octetos (10.0.5) são a rede e o último (20) é o host; a rede é 10.0.5.0.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-35",
+   "pergunta": "a1",
+   "enunciado": "Para que serve a máscara de sub-rede? Explica usando o exemplo 10.0.5.20 com a máscara 255.255.255.0.",
+   "modelo": "A máscara indica que parte do endereço é rede e que parte é host. Em 10.0.5.20 com 255.255.255.0, os três primeiros octetos (10.0.5) são a rede e o último (20) é o host; a rede é 10.0.5.0.",
+   "criterios": [
+    "Separa a parte de rede da parte de host",
+    "Aplica ao exemplo: 10.0.5 rede, 20 host",
+    "Endereço de rede 10.0.5.0 (ou equivalente)"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "Fibra ótica. Passa largamente os 100 m do UTP e, como usa luz, não sofre interferência eletromagnética dos motores.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-35",
+   "pergunta": "a2",
+   "enunciado": "O PC 10.0.5.20/24 quer falar com 10.0.6.7. Explica como decide se envia diretamente ou para o gateway, e o que faz.",
+   "modelo": "Aplica a máscara /24 ao seu IP e ao destino: a sua rede é 10.0.5.0 e a do destino é 10.0.6.0. São diferentes, logo o destino é remoto: envia o pacote ao gateway predefinido (descobrindo o MAC do gateway por ARP), e o router encaminha-o.",
+   "criterios": [
+    "Compara as redes usando a máscara",
+    "Conclui que 10.0.5.0 ≠ 10.0.6.0 (redes diferentes)",
+    "Envia para o gateway predefinido"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "Aplica a máscara /24 ao seu IP e ao destino: a sua rede é 10.0.5.0 e a do destino é 10.0.6.0. São diferentes, logo o destino é remoto: envia o pacote ao gateway predefinido (descobrindo o MAC do gateway por ARP), e o router encaminha-o.",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-35",
+   "pergunta": "a2",
+   "enunciado": "O PC 10.0.5.20/24 quer falar com 10.0.6.7. Explica como decide se envia diretamente ou para o gateway, e o que faz.",
+   "modelo": "Aplica a máscara /24 ao seu IP e ao destino: a sua rede é 10.0.5.0 e a do destino é 10.0.6.0. São diferentes, logo o destino é remoto: envia o pacote ao gateway predefinido (descobrindo o MAC do gateway por ARP), e o router encaminha-o.",
+   "criterios": [
+    "Compara as redes usando a máscara",
+    "Conclui que 10.0.5.0 ≠ 10.0.6.0 (redes diferentes)",
+    "Envia para o gateway predefinido"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "Junta várias funções: router (liga a rede de casa à Internet e faz NAT), switch (portas com cabo para a LAN), access point (Wi-Fi) e modem/ONT (converte o sinal da linha do operador). Muitas vezes também faz de servidor DHCP e de firewall.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-35",
+   "pergunta": "a2",
+   "enunciado": "O PC 10.0.5.20/24 quer falar com 10.0.6.7. Explica como decide se envia diretamente ou para o gateway, e o que faz.",
+   "modelo": "Aplica a máscara /24 ao seu IP e ao destino: a sua rede é 10.0.5.0 e a do destino é 10.0.6.0. São diferentes, logo o destino é remoto: envia o pacote ao gateway predefinido (descobrindo o MAC do gateway por ARP), e o router encaminha-o.",
+   "criterios": [
+    "Compara as redes usando a máscara",
+    "Conclui que 10.0.5.0 ≠ 10.0.6.0 (redes diferentes)",
+    "Envia para o gateway predefinido"
+   ],
+   "tipo": "incompleta",
+   "resposta": "Envia para o gateway.",
+   "esperado": "parcial"
+  },
+  {
+   "teste": "ia-35",
+   "pergunta": "a3",
+   "enunciado": "Numa rede /24 há 256 endereços, mas só 254 servem para hosts. Explica porquê.",
+   "modelo": "Dos 256 endereços, o primeiro (todos os bits de host a 0) é o endereço da rede e o último (todos a 1) é o broadcast. Nenhum dos dois pode ser dado a um host, sobram 254 (2^8 − 2).",
+   "criterios": [
+    "O primeiro é o endereço de rede",
+    "O último é o broadcast",
+    "Conclui 256 − 2 = 254"
+   ],
+   "tipo": "resposta-modelo",
+   "resposta": "Dos 256 endereços, o primeiro (todos os bits de host a 0) é o endereço da rede e o último (todos a 1) é o broadcast. Nenhum dos dois pode ser dado a um host, sobram 254 (2^8 − 2).",
+   "esperado": "certa"
+  },
+  {
+   "teste": "ia-35",
+   "pergunta": "a3",
+   "enunciado": "Numa rede /24 há 256 endereços, mas só 254 servem para hosts. Explica porquê.",
+   "modelo": "Dos 256 endereços, o primeiro (todos os bits de host a 0) é o endereço da rede e o último (todos a 1) é o broadcast. Nenhum dos dois pode ser dado a um host, sobram 254 (2^8 − 2).",
+   "criterios": [
+    "O primeiro é o endereço de rede",
+    "O último é o broadcast",
+    "Conclui 256 − 2 = 254"
+   ],
+   "tipo": "resposta-de-outra-pergunta",
+   "resposta": "Dividir em camadas separa um problema grande em partes mais simples. Vantagens: cada fabricante pode desenvolver uma camada sem mexer nas outras (interoperabilidade), e o diagnóstico de avarias faz-se camada a camada.",
+   "esperado": "errada"
+  },
+  {
+   "teste": "ia-35",
+   "pergunta": "a3",
+   "enunciado": "Numa rede /24 há 256 endereços, mas só 254 servem para hosts. Explica porquê.",
+   "modelo": "Dos 256 endereços, o primeiro (todos os bits de host a 0) é o endereço da rede e o último (todos a 1) é o broadcast. Nenhum dos dois pode ser dado a um host, sobram 254 (2^8 − 2).",
+   "criterios": [
+    "O primeiro é o endereço de rede",
+    "O último é o broadcast",
+    "Conclui 256 − 2 = 254"
+   ],
+   "tipo": "incompleta",
+   "resposta": "Porque o primeiro endereço é o da rede.",
+   "esperado": "parcial"
+  }
+ ]
+}

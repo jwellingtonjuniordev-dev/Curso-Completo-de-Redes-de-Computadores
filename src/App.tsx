@@ -7,6 +7,7 @@ import Praticar from "./views/Praticar";
 import Cartoes from "./views/Cartoes";
 import Sincronizar from "./views/Sincronizar";
 import Avaliacoes from "./views/Avaliacoes";
+import TestesIA from "./views/TestesIA";
 import { useSync } from "./lib/progresso";
 
 const separadores = [
@@ -34,6 +35,9 @@ export default function App() {
       break;
     case "avaliacoes":
       vista = <Avaliacoes key={sub ?? "lista"} id={sub} ir={ir} />;
+      break;
+    case "testes-ia":
+      vista = <TestesIA key={sub ?? "lista"} id={sub} ir={ir} />;
       break;
     case "sincronizar":
       vista = <Sincronizar ir={ir} />;
@@ -78,7 +82,7 @@ export default function App() {
 
       <nav className="nav-inferior" aria-label="Secções">
         {separadores.map((s) => (
-          <a key={s.rota} href={`#/${s.rota}`} className={ativo === s.rota || (s.rota === "praticar" && ativo === "avaliacoes") ? "ativo" : ""} aria-current={ativo === s.rota ? "page" : undefined}>
+          <a key={s.rota} href={`#/${s.rota}`} className={ativo === s.rota || (s.rota === "praticar" && (ativo === "avaliacoes" || ativo === "testes-ia")) ? "ativo" : ""} aria-current={ativo === s.rota ? "page" : undefined}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
               <path d={s.icone} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

@@ -222,6 +222,14 @@ export default function Praticar({ conjuntoId, extra, ir }: { conjuntoId?: strin
         </span>
         <span className="seta" aria-hidden="true">›</span>
       </button>
+      <button className="cartao-avaliacoes ia" onClick={() => ir("testes-ia")}>
+        <span>
+          <span className="atalho-tipo">Novo · corrigido por IA</span>
+          <strong>Testes com IA e revisão sugerida</strong>
+          <small>Perguntas abertas e de escolha múltipla por aula. A IA corrige o que escreves, explica cada erro e diz-te o que rever.</small>
+        </span>
+        <span className="seta" aria-hidden="true">›</span>
+      </button>
       <Cartao className="destaque teste-aleatorio">
         <h2>Teste aleatório</h2>
         <p className="subtexto">{TAMANHO_TESTE} perguntas sorteadas do banco de {todasAsPerguntas.length}, no formato das avaliações. Cada teste é diferente.</p>

@@ -12,6 +12,8 @@ import {
   type ResultadoAvaliacao,
 } from "../lib/avaliacoes";
 import { criarCodigo, useSync } from "../lib/progresso";
+import { explicarAvaliacao, lerExplicacao, mensagemErroIA, useIaDisponivel, type ExplicacaoAvaliacao } from "../lib/ia";
+import { testesIA } from "../data/testes-ia";
 
 const LETRAS = "ABCDEF";
 
@@ -41,9 +43,24 @@ function textoParaChat(a: AvaliacaoOficial, r: ResultadoAvaliacao) {
 
 /* ---------- Resultado e correção ---------- */
 
-function Correcao({ a, r }: { a: AvaliacaoOficial; r: ResultadoAvaliacao }) {
+function Correcao({ a, r, codigo, ir }: { a: AvaliacaoOficial; r: ResultadoAvaliacao; codigo: string | null; ir: (rota: string) => void }) {
   const [copiado, setCopiado] = useState(false);
   const aprovado = pct(r) >= MINIMO;
+  const ia = useIaDisponivel();
+  const [exp, setExp] = useState<ExplicacaoAvaliacao | null>(() => lerExplicacao(a.id));
+  const [aPedir, setAPedir] = useState(false);
+  const [erroIa, setErroIa] = useState<string | null>(null);
+  const erros = r.total - r.certas;
+  const treino = testesIA.find((t) => t.aula === a.aula);
+  const pedirExplicacao = async () => {
+    if (!codigo) return;
+    setAPedir(true);
+    setErroIa(null);
+    const res = await explicarAvaliacao(codigo, a.id);
+    setAPedir(false);
+    if (res.ok) setExp(res.explicacao);
+    else setErroIa(mensagemErroIA(res.erro));
+  };
   return (
     <>
       <Cartao className="resultado-final">
@@ -67,6 +84,37 @@ function Correcao({ a, r }: { a: AvaliacaoOficial; r: ResultadoAvaliacao }) {
           {copiado ? "Copiado! Cola no chat do curso" : "Copiar resultado para o chat do curso"}
         </button>
       </Cartao>
+      {(erros > 0 || treino) && (
+        <Cartao className="destaque explicacao-ia">
+          <h3>Aprender com os erros</h3>
+          {exp ? (
+            <>
+              <p>{exp.resumo}</p>
+              {exp.revisao.length > 0 && (
+                <ul className="lista-revisao">
+                  {exp.revisao.map((x, i) => <li key={i}><strong>{x.topico}.</strong> {x.motivo}</li>)}
+                </ul>
+              )}
+              <p className="nota">A explicação de cada erro aparece em baixo, na correção.</p>
+            </>
+          ) : erros > 0 && ia && codigo ? (
+            <>
+              <p>A IA explica cada resposta errada: porque é que a opção que escolheste parecia certa, qual é a ideia correta e como não voltar a errar.</p>
+              <button className="botao largo" onClick={() => void pedirExplicacao()} disabled={aPedir}>
+                {aPedir ? "A preparar a explicação…" : `Explicar ${erros === 1 ? "o meu erro" : `os meus ${erros} erros`} com IA`}
+              </button>
+              {erroIa && <p className="mensagem erro">{erroIa}</p>}
+            </>
+          ) : erros > 0 ? (
+            <p>Lê a explicação de cada pergunta em baixo.</p>
+          ) : null}
+          {treino && (
+            <button className="ligacao" onClick={() => ir(`testes-ia/${treino.id}`)}>
+              Treinar esta aula com perguntas abertas corrigidas por IA →
+            </button>
+          )}
+        </Cartao>
+      )}
       <h2>Correção</h2>
       <ol className="lista-correcao">
         {a.perguntas.map((p, i) => {
@@ -82,6 +130,7 @@ function Correcao({ a, r }: { a: AvaliacaoOficial; r: ResultadoAvaliacao }) {
               {!certa && c && (
                 <p>Resposta certa: <strong>{LETRAS[c.correta]}) {p.opcoes[c.correta]}</strong></p>
               )}
+              {!certa && exp?.explicacoes[p.id] && <p className="feedback-ia">{exp.explicacoes[p.id]}</p>}
               {c?.explicacao && <p className="nota">{c.explicacao}</p>}
             </li>
           );
@@ -223,7 +272,7 @@ export default function Avaliacoes({ id, ir }: { id?: string; ir: (r: string) =>
         <h1>{a.titulo}</h1>
         <p className="subtexto">{a.descricao}</p>
         {r ? (
-          <Correcao a={a} r={r} />
+          <Correcao a={a} r={r} codigo={sync.codigo} ir={ir} />
         ) : !sync.codigo ? (
           <Cartao className="destaque">
             <p>As avaliações ficam ligadas ao teu código de sincronização: assim o resultado fica guardado em todos os dispositivos e cada avaliação só se faz uma vez.</p>

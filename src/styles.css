@@ -599,3 +599,34 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
 
 /* Versão */
 .versao { margin: 32px 0 8px; text-align: center; font-size: 0.75rem; color: var(--suave); }
+
+/* ---------- Testes com IA ---------- */
+.historico .pct, .lista-dificuldades .pct { font-weight: 800; padding: 3px 9px; border-radius: 999px; font-size: 0.85rem; white-space: nowrap; }
+.resposta-aberta textarea {
+  font: inherit; font-weight: 400; width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--borda);
+  background: var(--superficie); color: var(--texto); resize: vertical; min-height: 140px; line-height: 1.5;
+}
+.resposta-aberta small { text-align: right; font-weight: 400; }
+.correcao.parcial { border-left-color: var(--pendente); }
+.correcao.neutro { border-left-color: var(--iniciar); }
+.estado-resposta { display: inline-block; font-weight: 700; font-size: 0.8rem; padding: 2px 10px; border-radius: 999px; }
+.estado-resposta.certa { background: var(--concluido-fundo); color: var(--concluido); }
+.estado-resposta.parcial { background: var(--pendente-fundo); color: var(--pendente); }
+.estado-resposta.errada { background: var(--erro-fundo); color: var(--erro); }
+.estado-resposta.sem-ia { background: var(--iniciar-fundo); color: var(--iniciar); }
+.resposta-aluno { margin: 6px 0 10px; padding: 8px 12px; border-left: 3px solid var(--borda); color: var(--suave); white-space: pre-wrap; }
+.feedback-ia { background: var(--curso-fundo); border-radius: 10px; padding: 10px 12px; }
+.feedback-ia::before { content: "IA · "; font-weight: 800; color: var(--primaria); }
+.modelo summary { cursor: pointer; font-weight: 600; color: var(--primaria); }
+.modelo ul { margin: 6px 0 0; padding-left: 20px; }
+.lista-revisao { margin: 6px 0 12px; padding-left: 20px; }
+.lista-revisao li { margin-bottom: 6px; }
+.lista-dificuldades { list-style: none; margin: 0 0 12px; padding: 0; }
+.lista-dificuldades .chips-rolar { margin-top: 8px; }
+.plano-passos { padding-left: 20px; }
+.plano-passos li { margin-bottom: 12px; }
+.plano-passos li > * { display: block; }
+.explicacao-ia { margin-top: 16px; }
+.cartao-avaliacoes.ia { background: var(--superficie); color: var(--texto); border: 1px solid var(--primaria); }
+.cartao-avaliacoes.ia .atalho-tipo { color: var(--primaria); }
+.cartao-avaliacoes.ia .seta { color: var(--primaria); }

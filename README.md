@@ -7,6 +7,9 @@ Site do curso (React + TypeScript + Vite), em português europeu e pensado prime
 - **Fluxogramas dinâmicos:** 18 diagramas animados e interativos, pelo menos um por módulo (árvores de decisão, diagramas de sequência e percursos por cenários).
 - **Praticar:** exercícios de treino para os 16 módulos, com dicas progressivas e explicação após cada resposta. A ordem das perguntas e das opções é sorteada em cada sessão, e o teste aleatório sorteia 5 perguntas de um módulo ou de todos.
 - **Flashcards:** cartões de memorização para os 16 módulos, com progresso guardado no dispositivo.
+- **Testes com IA:** perguntas objetivas e de resposta aberta por aula (Módulos 1 e 2 e Aulas 3.1 a 3.5). O Claude corrige as respostas escritas, explica cada erro e sugere o que rever. Os testes das aulas com avaliação oficial só abrem depois de essa avaliação ser submetida.
+- **Aprender com os erros:** depois de uma avaliação oficial, a IA explica cada resposta errada de forma personalizada.
+- **Revisão sugerida:** junta exercícios, avaliações e testes com IA para mostrar os temas mais fracos, com ligações para as explicações, fluxogramas, exercícios e flashcards. Opcionalmente, a IA monta um plano de revisão.
 
 ## Desenvolvimento
 
@@ -45,6 +48,17 @@ Ao juntar dispositivos nada se perde: fica o melhor resultado de cada exercício
 Estado: ativa (Upstash Redis ligado ao projeto a 14/12/2026).
 
 Para a ativar noutro projeto: no Vercel, **Storage → Create → Upstash (Redis)** e ligar ao projeto. As variáveis `KV_REST_API_URL` e `KV_REST_API_TOKEN` (ou `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN`) são criadas automaticamente. Depois é preciso uma nova publicação (Redeploy).
+
+## Correção com IA
+
+A função `api/ia.ts` chama o Claude (modelo `claude-opus-5-5`) a partir do servidor; a chave nunca chega ao navegador.
+
+Para a ligar: no Vercel, **Settings → Environment Variables**, criar `ANTHROPIC_API_KEY` com uma chave da [Claude Console](https://platform.claude.com/) e fazer **Redeploy**. Também precisa do Upstash Redis (já ligado), que guarda os limites de uso.
+
+- Sem a chave, o site continua a funcionar: as objetivas são corrigidas e as abertas mostram a resposta-modelo e os critérios para autocorreção.
+- Limites para controlar custos: 25 pedidos por dia por código de sincronização e 300 por dia no total (em `api/ia.ts`).
+- As explicações das avaliações oficiais ficam guardadas no Redis: pedir outra vez não volta a gastar.
+- Enunciados em `src/data/testes-ia.ts`; soluções (opção certa, resposta-modelo e critérios) em `api/ia.ts`. Os ids têm de coincidir.
 
 ## Publicação
 

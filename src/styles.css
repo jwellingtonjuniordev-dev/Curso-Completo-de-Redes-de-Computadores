@@ -646,3 +646,163 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
 .cartao-avaliacoes.ia .seta { color: var(--primaria); }
 .ollama { margin-top: 14px; }
 .ollama .campo input { font-family: inherit; letter-spacing: 0; font-size: 0.95rem; }
+
+/* ---------- Orientação: onde estou ---------- */
+.migalhas { margin: 0 0 12px; font-size: 0.85rem; }
+.migalhas ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; }
+.migalhas li { display: flex; align-items: center; color: var(--suave); }
+.migalhas li + li::before { content: "›"; margin: 0 8px; color: var(--suave); opacity: 0.7; }
+.migalhas a { color: var(--primaria); text-decoration: none; font-weight: 600; padding: 4px 0; }
+.migalhas a:hover { text-decoration: underline; }
+.migalhas [aria-current="page"] { color: var(--texto); font-weight: 600; }
+
+.titulo-linha { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.titulo-linha .ligacao { padding: 0; }
+.modulo-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.modulo-meta small { font-size: 0.78rem; color: var(--suave); font-weight: 600; }
+
+/* Início */
+.heroi-continuar { align-items: stretch; text-align: left; }
+.heroi-continuar h1 { font-size: 1.45rem; margin-bottom: 12px; }
+.heroi-continuar .acoes { justify-content: flex-start; }
+.proxima-aula { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22); }
+.proxima-aula span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; }
+.heroi-nota { font-size: 0.88rem; opacity: 0.88; margin-top: 10px; }
+
+.fases { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; }
+.fase button {
+  width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px;
+  background: none; border: 1px solid transparent; cursor: pointer; text-align: left;
+}
+.fase-num { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; background: var(--iniciar-fundo); color: var(--iniciar); }
+.fase-texto { display: flex; flex-direction: column; line-height: 1.25; }
+.fase-texto small { color: var(--suave); font-size: 0.78rem; }
+.fase-feita .fase-num { background: var(--concluido); color: #fff; }
+.fase-atual button { background: var(--curso-fundo); border-color: var(--curso); }
+.fase-atual .fase-num { background: var(--curso); color: #fff; }
+.fase-futura .fase-texto strong { color: var(--suave); font-weight: 600; }
+
+.lista-rever-inicio { display: grid; gap: 10px; }
+.cartao-rever { border-left: 4px solid var(--pendente); margin-bottom: 0; }
+.cartao-rever h3 { margin-bottom: 4px; }
+.cartao-rever p { margin: 0; font-size: 0.93rem; }
+
+.grelha-atalhos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.atalho-grande {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; cursor: pointer;
+  padding: 14px; border-radius: var(--raio); border: 1px solid var(--borda); background: var(--superficie); box-shadow: var(--sombra); min-height: 96px;
+}
+.atalho-grande small { color: var(--suave); font-size: 0.8rem; }
+.atalho-icone { font-size: 1.4rem; margin-bottom: 4px; }
+
+/* Curso */
+.grupo-fase { margin-top: 28px; }
+.grupo-fase > .subtexto { margin-top: -4px; }
+.modulo-atual { border-color: var(--curso); border-left-color: var(--curso); box-shadow: 0 0 0 2px var(--curso-fundo); }
+
+/* Módulo: separadores */
+.separadores {
+  position: sticky; top: 57px; z-index: 5; display: flex; gap: 4px; margin: 0 -16px 16px; padding: 6px 16px;
+  background: color-mix(in srgb, var(--fundo) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--borda);
+}
+.separadores a {
+  flex: 1; text-align: center; padding: 10px 8px; border-radius: 10px; text-decoration: none; color: var(--suave);
+  font-weight: 700; font-size: 0.92rem; display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.separadores a small { font-size: 0.72rem; background: var(--superficie-2); border-radius: 999px; padding: 1px 7px; }
+.separadores a.ativo { background: var(--superficie); color: var(--primaria); box-shadow: var(--sombra); border: 1px solid var(--borda); }
+
+.lista-aulas { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.aula-cartao {
+  width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
+  background: var(--superficie); border: 1px solid var(--borda); border-left: 4px solid var(--iniciar-fundo);
+  border-radius: var(--raio); padding: 14px; box-shadow: var(--sombra);
+}
+.aula-cartao.aula-concluido { border-left-color: var(--concluido); }
+.aula-cartao.aula-por-iniciar, .aula-cartao.aula-em-curso { border-left-color: var(--curso); }
+.aula-cartao.aula-pendente { border-left-color: var(--pendente); }
+.aula-codigo { font-weight: 800; font-size: 1.05rem; color: var(--primaria); min-width: 34px; }
+.aula-codigo.grande { font-size: inherit; margin-right: 4px; }
+.aula-corpo { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.temas { font-size: 0.82rem; color: var(--suave); }
+.tem-conteudo { color: var(--primaria) !important; }
+
+/* Módulo: explicação em passos */
+.passo-estudo { margin-top: 22px; }
+.passo-titulo { display: flex; align-items: center; gap: 12px; }
+.passo-titulo > span:last-child { display: flex; flex-direction: column; }
+.passo-titulo small { font-size: 0.72rem; font-weight: 600; color: var(--suave); text-transform: uppercase; letter-spacing: 0.05em; }
+.passo-num { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 10px; display: grid; place-items: center; background: var(--primaria); color: var(--primaria-texto); font-size: 0.95rem; font-weight: 800; }
+.texto-lido { font-size: 1.04rem; line-height: 1.65; margin: 0; }
+.glossario { margin: 0; display: grid; gap: 0; }
+.glossario > div { padding: 12px 0; border-bottom: 1px solid var(--borda); }
+.glossario > div:first-child { padding-top: 0; }
+.glossario > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.glossario dt { font-weight: 700; color: var(--primaria); margin-bottom: 2px; }
+.glossario dd { margin: 0; }
+.cenario { padding: 10px 12px; border-radius: 10px; background: var(--superficie-2); }
+.verifica { display: grid; gap: 8px; margin-bottom: 12px; }
+.verifica-item { margin: 0; padding: 0; }
+.verifica-item summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+.verifica-item summary::-webkit-details-marker { display: none; }
+.verifica-item summary::after { content: "Ver resposta"; font-size: 0.78rem; color: var(--primaria); white-space: nowrap; }
+.verifica-item[open] summary::after { content: "Esconder"; }
+.verifica-item p { margin: 0; padding: 0 16px 14px; color: var(--suave); }
+.proximo-passo { background: var(--concluido-fundo); border-color: transparent; margin-top: 16px; }
+.proximo-passo p { margin: 0; }
+
+/* Aula: leitura */
+.progresso-leitura { position: fixed; top: 0; left: 0; height: 3px; background: var(--primaria); z-index: 30; transition: width 0.15s linear; }
+.cabecalho-aula { margin-bottom: 12px; }
+.cabecalho-aula .etiquetas { margin-top: 10px; }
+.indice-aula {
+  position: sticky; top: 57px; z-index: 5; margin: 0 -16px 12px; padding: 6px 16px 2px;
+  background: color-mix(in srgb, var(--fundo) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--borda);
+}
+.indice-rotulo { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--suave); }
+.indice-aula .chips-rolar { margin: 4px 0 6px; }
+.indice-aula .chips-rolar button { min-height: 34px; font-size: 0.82rem; }
+.seccao-aula {
+  scroll-margin-top: 140px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio);
+  padding: 16px; margin-bottom: 14px; box-shadow: var(--sombra);
+}
+.seccao-aula > h2 { font-size: 1.15rem; padding-bottom: 8px; border-bottom: 1px solid var(--borda); margin: 0 0 12px; }
+.seccao-objetivos, .seccao-resumo { border-left: 4px solid var(--primaria); }
+.seccao-atencao { background: var(--pendente-fundo); border-color: transparent; }
+.seccao-verifica { border-left: 4px solid var(--concluido); }
+.seccao-avaliacao { border-left: 4px solid var(--iniciar); }
+.aula-intro blockquote { margin: 0 0 12px; }
+.aula-texto { overflow-wrap: anywhere; }
+.aula-texto > :last-child { margin-bottom: 0; }
+.aula-texto h3 { font-size: 1.05rem; margin: 22px 0 8px; color: var(--primaria); }
+.aula-texto h4 { font-size: 0.98rem; margin: 18px 0 6px; }
+.aula-texto ul, .aula-texto ol { padding-left: 22px; margin: 0 0 12px; }
+.aula-texto li { margin-bottom: 5px; }
+.aula-texto pre {
+  margin: 0 0 12px; padding: 12px; overflow-x: auto; border-radius: 10px; background: var(--superficie-2);
+  font-size: 0.78rem; line-height: 1.45; overflow-wrap: normal;
+}
+.aula-texto pre code { background: none; padding: 0; font-size: inherit; }
+.aula-texto blockquote { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--curso-fundo); border-left: 4px solid var(--curso); }
+.aula-texto blockquote p { margin: 0; }
+.aula-texto .tabela { overflow-x: auto; margin: 0 0 12px; border: 1px solid var(--borda); border-radius: 10px; }
+.aula-texto table { min-width: 100%; }
+.aula-texto th, .aula-texto td { padding: 8px 10px; font-size: 0.86rem; white-space: nowrap; }
+.aula-texto thead th { background: var(--superficie-2); font-weight: 700; }
+.aula-texto details { margin: 0 0 8px; border: 1px solid var(--borda); border-radius: 10px; background: var(--superficie); }
+.aula-texto details summary { cursor: pointer; padding: 12px 14px; font-weight: 600; }
+.aula-texto details[open] summary { border-bottom: 1px solid var(--borda); }
+.aula-texto details > :not(summary) { margin: 10px 14px; }
+.heroi-progresso { margin-bottom: 8px; }
+
+@media (min-width: 640px) {
+  .separadores, .indice-aula { margin-left: -24px; margin-right: -24px; padding-left: 24px; padding-right: 24px; }
+  .grelha-atalhos { grid-template-columns: repeat(4, 1fr); }
+  .fases { grid-template-columns: repeat(3, 1fr); }
+  .lista-rever-inicio { grid-template-columns: repeat(3, 1fr); }
+  .seccao-aula { padding: 20px 24px; }
+}
+@media (min-width: 960px) {
+  .separadores, .indice-aula { top: 61px; }
+  .aula-texto th, .aula-texto td { white-space: normal; }
+}

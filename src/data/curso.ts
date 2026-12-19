@@ -26,7 +26,7 @@ export interface Avaliacao {
   nota: string;
 }
 
-export const ultimaAtualizacao = "13/12/2026";
+export const ultimaAtualizacao = "17/12/2026";
 
 export const modulos: Modulo[] = [
   {
@@ -51,8 +51,8 @@ export const modulos: Modulo[] = [
   {
     numero: 3,
     titulo: "Modelos OSI, TCP/IP e protocolos",
-    estado: "em-curso",
-    nota: "Aula 3.5 em curso",
+    estado: "concluido",
+    nota: "Concluído a 17/12/2026",
     conteudos: [
       "Modelo OSI e as 7 camadas", "Modelo TCP/IP", "Comparação OSI vs. TCP/IP", "Protocolos",
       "Encapsulamento e desencapsulamento", "Fluxo de dados", "PDU: segmentos, pacotes, tramas, bits",
@@ -62,7 +62,8 @@ export const modulos: Modulo[] = [
   {
     numero: 4,
     titulo: "Endereçamento IP",
-    estado: "por-iniciar",
+    estado: "em-curso",
+    nota: "Próximo: Aula 4.1",
     conteudos: [
       "IPv4 e a sua estrutura", "Endereços públicos e privados", "Estáticos e dinâmicos", "Máscaras",
       "Gateway", "DNS", "DHCP", "Loopback", "APIPA", "Configuração IP no Windows",
@@ -177,18 +178,42 @@ export const modulos: Modulo[] = [
   },
 ];
 
+export interface Fase {
+  titulo: string;
+  descricao: string;
+  modulos: number[];
+}
+
+// Os 16 módulos agrupados em 6 partes, para o aluno ver em que etapa do percurso está.
+export const fases: Fase[] = [
+  { titulo: "Parte 1 · Fundamentos", descricao: "O que é uma rede, o hardware e os modelos em camadas.", modulos: [1, 2, 3] },
+  { titulo: "Parte 2 · Endereçamento", descricao: "Como cada dispositivo é identificado e como se dividem as redes.", modulos: [4, 5] },
+  { titulo: "Parte 3 · Comutação e encaminhamento", descricao: "Como os dados atravessam switches, VLANs e routers.", modulos: [6, 7] },
+  { titulo: "Parte 4 · Serviços e redes sem fios", descricao: "Os protocolos que usas todos os dias e o Wi-Fi.", modulos: [8, 9] },
+  { titulo: "Parte 5 · Administrar e diagnosticar", descricao: "Windows, resolução de problemas e segurança.", modulos: [10, 11, 12] },
+  { titulo: "Parte 6 · Redes profissionais", descricao: "Empresas, virtualização, monitorização e projeto final.", modulos: [13, 14, 15, 16] },
+];
+
+export interface AulaCurso extends Aula {
+  modulo: number;
+  // Nome do ficheiro em aulas/ com o conteúdo completo da aula (Markdown), quando existe.
+  ficheiro?: string;
+  resultado?: string;
+  temas?: string[];
+}
+
 export const aulasModulo3: Aula[] = [
   {
     codigo: "3.1",
     titulo: "Modelo OSI",
     estado: "concluido",
-    resumo: "Concluída com avaliação de 100%.",
+    resumo: "Concluída com avaliação de 100%. As 7 camadas, a função de cada uma e a comunicação entre camadas equivalentes.",
   },
   {
     codigo: "3.2",
     titulo: "Modelo TCP/IP",
-    estado: "pendente",
-    resumo: "Lecionada. Avaliação de recuperação apresentada, a aguardar respostas.",
+    estado: "concluido",
+    resumo: "Concluída na avaliação de recuperação (15/12/2026) com 80%. As 4 camadas do TCP/IP e a correspondência com o OSI.",
   },
   {
     codigo: "3.3",
@@ -199,38 +224,100 @@ export const aulasModulo3: Aula[] = [
   },
   {
     codigo: "3.4",
-    titulo: "Tema por confirmar",
-    estado: "pendente",
+    titulo: "Protocolos e comunicação entre dispositivos",
+    estado: "concluido",
     resumo:
-      "Lecionada segundo o histórico. Será fechada com uma verificação de 5 perguntas sobre os conteúdos do Módulo 3 ainda sem evidência.",
+      "Tema original por confirmar. Fechada com a verificação v34 (17/12/2026): 80%. O que é um protocolo, ARP, o papel do switch e unicast, multicast e broadcast.",
   },
   {
     codigo: "3.5",
     titulo: "IPv4, máscaras e sub-redes",
-    estado: "em-curso",
+    estado: "concluido",
     resumo:
-      "Aula-ponte para os Módulos 4 e 5: estrutura do IPv4, binário, máscaras, CIDR, rede, broadcast e hosts, decisão local vs. remoto e laboratório em Windows. A aguardar exercícios e avaliação.",
+      "Concluída a 17/12/2026 (exercícios 3/3; avaliação 80%). Aula-ponte para os Módulos 4 e 5: estrutura do IPv4, binário, máscaras, CIDR, rede, broadcast e hosts, e decisão local vs. remoto.",
   },
 ];
 
+const extraM3: Record<string, Partial<AulaCurso>> = {
+  "3.1": { resultado: "5/5 · 100%", temas: ["7 camadas", "Função de cada camada", "Comunicação entre camadas"] },
+  "3.2": { resultado: "4/5 · 80%", temas: ["4 camadas", "Correspondência com o OSI", "TCP e UDP"] },
+  "3.3": { resultado: "4/5 · 80%", temas: ["Encapsulamento", "Desencapsulamento", "PDU por camada", "Wireshark"] },
+  "3.4": { resultado: "4/5 · 80%", temas: ["Protocolos", "ARP", "Switch e MAC", "Unicast e broadcast"] },
+  "3.5": {
+    resultado: "4/5 · 80%",
+    ficheiro: "Aula_3.5_IPv4_mascaras_sub-redes.md",
+    temas: ["Estrutura IPv4", "Binário", "Máscara e CIDR", "Rede, broadcast e hosts", "Local ou gateway"],
+  },
+};
+
+// Aulas conhecidas de cada módulo. As dos Módulos 1 e 2 foram dadas noutra plataforma e o detalhe não está disponível.
+// As aulas dos módulos seguintes entram aqui à medida que forem dadas no chat do curso.
+export const aulasPorModulo: Record<number, AulaCurso[]> = {
+  3: aulasModulo3.map((a) => ({ ...a, modulo: 3, ...extraM3[a.codigo] })),
+  4: [
+    {
+      modulo: 4,
+      codigo: "4.1",
+      titulo: "Endereços públicos e privados, estáticos e dinâmicos",
+      estado: "por-iniciar",
+      resumo: "Próxima aula, dada no chat do curso. Para te preparares, lê a explicação do Módulo 4 e revê a Aula 3.5.",
+      temas: ["Públicos e privados", "Estáticos e dinâmicos"],
+    },
+  ],
+};
+
+export const todasAsAulas: AulaCurso[] = Object.values(aulasPorModulo).flat();
+
 export const avaliacoes: Avaliacao[] = [
   { aula: "3.1", resultado: "5/5", percentagem: 100, estado: "concluido", nota: "Concluída" },
-  { aula: "3.2", resultado: "—", estado: "pendente", nota: "Avaliação de recuperação por responder" },
+  { aula: "3.2", resultado: "4/5", percentagem: 80, estado: "concluido", nota: "Recuperação aprovada" },
   { aula: "3.3", resultado: "4/5", percentagem: 80, estado: "concluido", nota: "Concluída" },
-  { aula: "3.4", resultado: "—", estado: "pendente", nota: "Tema por confirmar; verificação antes de fechar o M3" },
-  { aula: "3.5", resultado: "—", estado: "em-curso", nota: "Por responder" },
+  { aula: "3.4", resultado: "4/5", percentagem: 80, estado: "concluido", nota: "Verificação aprovada" },
+  { aula: "3.5", resultado: "4/5", percentagem: 80, estado: "concluido", nota: "Concluída" },
 ];
 
 export const conceitosDominados = [
   "Modelo OSI (100% na avaliação 3.1)",
-  "Encapsulamento e fluxo de dados (80% na avaliação 3.3)",
+  "Modelo TCP/IP (80% na recuperação 3.2)",
+  "Encapsulamento e PDU (80% na avaliação 3.3)",
+  "Protocolos e comunicação entre dispositivos (80% na verificação 3.4)",
+  "Estrutura IPv4, binário, máscara, CIDR e decisão local/gateway (80% na 3.5; exercícios 3/3)",
 ];
 
-export const conceitosAReforcar = [
-  "PDU da camada de transporte: segmento (TCP) ou datagrama (UDP)",
-  "Modelo TCP/IP (Aula 3.2): sem avaliação respondida",
-  "Tema da Aula 3.4: domínio ainda não demonstrado",
+// Erros das avaliações, com o ponto exato a rever e onde estudar no site.
+export interface Dificuldade {
+  origem: string;
+  conceito: string;
+  certo: string;
+  rota: string;
+  acao: string;
+}
+
+export const dificuldades: Dificuldade[] = [
+  {
+    origem: "Avaliação 3.5 · pergunta 4",
+    conceito: "Hosts utilizáveis numa rede",
+    certo: "Uma /24 tem 254 hosts (2^8 − 2). Só se retiram a rede e o broadcast; o gateway é um host normal.",
+    rota: "curso/3/aula/3.5",
+    acao: "Rever na Aula 3.5",
+  },
+  {
+    origem: "Recuperação 3.2 · pergunta 5",
+    conceito: "Correspondência TCP/IP ↔ OSI",
+    certo: "A camada Acesso à rede do TCP/IP corresponde às camadas Física e Ligação de dados (1 e 2) do OSI.",
+    rota: "curso/3/explicacao",
+    acao: "Rever no Módulo 3",
+  },
+  {
+    origem: "Avaliação 3.3",
+    conceito: "PDU da camada de transporte",
+    certo: "Transporte → segmento (TCP) ou datagrama (UDP). Rede → pacote. Ligação → trama. Física → bits.",
+    rota: "fluxos/encapsulamento",
+    acao: "Ver o fluxograma",
+  },
 ];
+
+export const conceitosAReforcar = dificuldades.map((d) => `${d.conceito}: ${d.certo}`);
 
 export const pdus = [
   { camada: "Transporte", pdu: "Segmento (TCP) / Datagrama (UDP)" },
@@ -248,8 +335,8 @@ export const laboratorios = [
   },
   {
     aula: "3.5",
-    titulo: "Ler e interpretar a configuração IPv4 (só leitura)",
-    estado: "em-curso" as Estado,
+    titulo: "Ler e interpretar a configuração IPv4 (só leitura, opcional)",
+    estado: "por-iniciar" as Estado,
     passos: [
       "ipconfig /all: anotar IPv4, máscara, gateway, DNS e DHCP",
       "Calcular endereço de rede, broadcast e intervalo de hosts",
@@ -262,9 +349,8 @@ export const laboratorios = [
 ];
 
 export const proximosPassos = [
-  "Aula 3.5: responder aos 3 exercícios de consolidação e às 5 perguntas da avaliação.",
-  "Aula 3.5: fazer o laboratório em Windows (opcional, recomendado).",
-  "Aula 3.2: responder à avaliação de recuperação.",
-  "Aula 3.4: verificação de 5 perguntas antes de fechar o Módulo 3.",
-  "Fechar o Módulo 3 quando 3.2, 3.4 e 3.5 tiverem avaliação ≥ 80% e avançar para o Módulo 4: Endereçamento IP.",
+  "Indicar no chat do curso qual pergunta erraste na verificação 3.4, para a explicação ficar registada.",
+  "Começar o Módulo 4 (Endereçamento IP) com a Aula 4.1: endereços públicos e privados, estáticos e dinâmicos.",
+  "Opcional: fazer o laboratório em Windows da Aula 3.5 (ipconfig /all, route print, Get-NetIPAddress).",
+  "Rever os 3 pontos fracos assinalados (hosts 2^n − 2, TCP/IP ↔ OSI, PDU de transporte).",
 ];

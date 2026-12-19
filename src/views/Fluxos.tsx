@@ -68,7 +68,6 @@ export default function Fluxos({ ativo, ir }: { ativo?: string; ir: (r: string) 
   const irmaos = fluxosDoModulo(principal);
   return (
     <div className="vista">
-      <button className="voltar" onClick={() => ir("fluxos")}>‹ Fluxogramas</button>
       <p className="sobretitulo">
         {fluxo.modulos.map((n) => `Módulo ${n}`).join(" · ")}
       </p>
@@ -84,7 +83,7 @@ export default function Fluxos({ ativo, ir }: { ativo?: string; ir: (r: string) 
       )}
       <Componente key={fluxo.id} />
       <div className="acoes">
-        <button className="botao secundario" onClick={() => ir(`modulos/${principal}`)}>Ver o Módulo {principal}</button>
+        <button className="botao secundario" onClick={() => ir(`curso/${principal}/explicacao`)}>Ler a explicação do Módulo {principal}</button>
       </div>
     </div>
   );

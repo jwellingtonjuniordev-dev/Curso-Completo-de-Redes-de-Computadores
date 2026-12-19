@@ -1,6 +1,22 @@
 # Curso Completo de Redes de Computadores
 
-Site do curso (React + TypeScript + Vite), em português europeu e pensado primeiro para telemóvel:
+Site do curso (React + TypeScript + Vite), em português europeu e pensado primeiro para telemóvel.
+
+## Organização do site
+
+Cinco secções na barra de navegação, e em todas as páginas um caminho ("Início › Curso › Módulo 3 › Aula 3.5") que mostra onde o aluno está:
+
+| Secção | Rota | Para quê |
+|---|---|---|
+| Início | `#/` | Onde estou e o que faço a seguir: módulo atual, próxima aula, pontos a rever |
+| Curso | `#/curso` · `#/curso/3` · `#/curso/3/explicacao` · `#/curso/3/praticar` · `#/curso/3/aula/3.5` | Os 16 módulos em 6 partes; cada módulo tem Aulas, Explicação (em passos) e Praticar |
+| Praticar | `#/praticar` · `#/cartoes` · `#/fluxos` | Exercícios com dicas por módulo, teste aleatório, flashcards e fluxogramas |
+| Avaliações | `#/avaliacoes` · `#/testes-ia` | Avaliações oficiais das aulas e testes corrigidos por IA |
+| Progresso | `#/progresso` · `#/sincronizar` | Resultados, evolução, conceitos dominados e a reforçar, sincronização |
+
+As ligações antigas `#/modulos/N` continuam a funcionar (passam para `#/curso/N`).
+
+## Funcionalidades
 
 - **Progresso:** anel de progresso, mapa dos 16 módulos, aulas do módulo em curso e avaliações face ao objetivo de 80%.
 - **Módulos:** explicação clara de cada módulo, analogia, conceitos-chave e ligações para estudar.
@@ -28,11 +44,11 @@ npm run build   # gera a pasta dist/
 
 Os dados estão em `src/data/`:
 
-- `curso.ts`: módulos, aulas, avaliações, laboratórios e próximos passos
+- `curso.ts`: módulos, partes do curso, aulas de cada módulo (`aulasPorModulo`), avaliações, dificuldades, laboratórios e próximos passos
 - `explicacoes.ts`: explicação de cada módulo
 - `aprofundar.ts`: exemplo prático resolvido, diagrama, pontos de atenção e resumo final de cada módulo
 
-As aulas completas, em Markdown, estão em `aulas/`.
+As aulas completas, em Markdown, estão em `aulas/`. Para mostrar uma aula no site, indicar o ficheiro em `ficheiro` na aula correspondente de `aulasPorModulo`: a página divide-a pelos títulos `##` e cria o índice "Nesta aula".
 - `exercicios.ts` e `exercicios-modulos.ts`: exercícios de treino com dicas
 - `fluxos.ts`: fluxogramas definidos por dados
 - `flashcards.ts`: cartões de memorização

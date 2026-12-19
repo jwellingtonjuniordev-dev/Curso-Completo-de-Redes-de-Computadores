@@ -179,7 +179,7 @@ export async function explicarAvaliacao(codigo: string, id: string) {
 /* ---------- Dificuldades e revisão sugerida ---------- */
 
 export interface Recurso {
-  id: string; // rota do site, ex.: "modulos/3" ou "fluxos/osi"
+  id: string; // rota do site, ex.: "curso/3/explicacao" ou "fluxos/osi"
   rotulo: string;
 }
 
@@ -195,7 +195,7 @@ export function recursosDoModulo(n: number, fluxos: { id: string; titulo: string
   const m = modulos.find((x) => x.numero === n);
   if (!m) return [];
   return [
-    { id: `modulos/${n}`, rotulo: `Explicação do Módulo ${n}: ${m.titulo}` },
+    { id: `curso/${n}/explicacao`, rotulo: `Explicação do Módulo ${n}: ${m.titulo}` },
     ...fluxos.filter((f) => f.modulos.includes(n)).map((f) => ({ id: `fluxos/${f.id}`, rotulo: `Fluxograma: ${f.titulo}` })),
     ...conjuntos.filter((c) => c.modulo === n).map((c) => ({ id: `praticar/${c.id}`, rotulo: `Exercícios com dicas: ${c.titulo}` })),
     { id: `cartoes/${n}`, rotulo: `Flashcards do Módulo ${n}` },

@@ -31,7 +31,7 @@ async function copiar(texto: string) {
   }
 }
 
-export default function Sincronizar({ ir }: { ir: (r: string) => void }) {
+export default function Sincronizar() {
   const progresso = useProgresso();
   const sync = useSync();
   const [codigoInserido, setCodigoInserido] = useState("");
@@ -50,7 +50,6 @@ export default function Sincronizar({ ir }: { ir: (r: string) => void }) {
 
   return (
     <div className="vista">
-      <button className="voltar" onClick={() => ir("")}>‹ Progresso</button>
       <h1>Sincronizar entre dispositivos</h1>
       <p className="subtexto">
         Neste dispositivo: {nCartoes} flashcards sabidos e {nConjuntos} conjuntos de exercícios feitos. Ao juntar dois dispositivos nada se perde: fica o melhor resultado de cada exercício e a marcação mais recente de cada cartão.

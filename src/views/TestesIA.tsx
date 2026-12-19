@@ -25,6 +25,7 @@ import {
   guardarConfigOllama,
   lerConfigOllama,
   modelosOllama,
+  MODELO_OLLAMA_RECOMENDADO,
 } from "../lib/ia";
 import { criarCodigo, useProgresso, useSync } from "../lib/progresso";
 import { fluxosInfo } from "./Fluxos";
@@ -173,6 +174,7 @@ function PainelOllama({ t, r, aoAtualizar }: { t: TesteIA; r: ResultadoIA; aoAtu
   const [cfg, setCfg] = useState(lerConfigOllama);
   const [modelos, setModelos] = useState<string[] | null>(null);
   const [estado, setEstado] = useState<"" | "a-procurar" | "a-corrigir">("");
+  const [andamento, setAndamento] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
 
   const procurar = async () => {
@@ -185,15 +187,15 @@ function PainelOllama({ t, r, aoAtualizar }: { t: TesteIA; r: ResultadoIA; aoAtu
       return;
     }
     setModelos(m);
-    if (!m.length) setMsg("O Ollama está ligado, mas não tem modelos. Instala um, por exemplo: ollama pull qwen3:8b");
-    else if (!m.includes(cfg.modelo)) setCfg({ ...cfg, modelo: m[0] });
+    if (!m.length) setMsg(`O Ollama está ligado, mas não tem modelos. Instala um, por exemplo: ollama pull ${MODELO_OLLAMA_RECOMENDADO}`);
+    else if (!m.includes(cfg.modelo)) setCfg({ ...cfg, modelo: m.includes(MODELO_OLLAMA_RECOMENDADO) ? MODELO_OLLAMA_RECOMENDADO : m[0] });
   };
 
   const corrigir = async () => {
     guardarConfigOllama(cfg);
     setEstado("a-corrigir");
     setMsg(null);
-    const res = await corrigirComOllama(t, r, cfg);
+    const res = await corrigirComOllama(t, r, cfg, (f, n) => setAndamento(`${f} de ${n}`));
     setEstado("");
     if (res.ok) aoAtualizar();
     else setMsg(res.erro);
@@ -211,17 +213,17 @@ function PainelOllama({ t, r, aoAtualizar }: { t: TesteIA; r: ResultadoIA; aoAtu
         <label className="campo">
           <span>Modelo</span>
           <select value={cfg.modelo} onChange={(e) => setCfg({ ...cfg, modelo: e.target.value })}>
-            {modelos.map((m) => <option key={m} value={m}>{m}</option>)}
+            {modelos.map((m) => <option key={m} value={m}>{m}{m === MODELO_OLLAMA_RECOMENDADO ? " (recomendado)" : ""}</option>)}
           </select>
         </label>
       )}
       <div className="acoes">
         <button className="botao secundario" onClick={() => void procurar()} disabled={estado !== ""}>{estado === "a-procurar" ? "A procurar…" : "Ligar ao Ollama"}</button>
-        <button className="botao" onClick={() => void corrigir()} disabled={estado !== "" || !cfg.modelo}>{estado === "a-corrigir" ? "A corrigir… (pode demorar)" : "Corrigir abertas"}</button>
+        <button className="botao" onClick={() => void corrigir()} disabled={estado !== "" || !cfg.modelo}>{estado === "a-corrigir" ? `A corrigir… ${andamento}` : "Corrigir abertas"}</button>
       </div>
       {msg && <p className="mensagem erro">{msg}</p>}
       <p className="nota">
-        Primeira vez: instala o Ollama (ollama.com), corre <code>ollama pull qwen3:8b</code> e define a variável de ambiente <code>OLLAMA_ORIGINS</code> com o endereço deste site ({window.location.origin}) antes de abrir o Ollama. O navegador pode pedir autorização para aceder à rede local.
+        Primeira vez: instala o Ollama (ollama.com), corre <code>ollama pull {MODELO_OLLAMA_RECOMENDADO}</code> e define a variável de ambiente <code>OLLAMA_ORIGINS</code> com o endereço deste site ({window.location.origin}) antes de abrir o Ollama. O navegador pode pedir autorização para aceder à rede local.
       </p>
     </details>
   );

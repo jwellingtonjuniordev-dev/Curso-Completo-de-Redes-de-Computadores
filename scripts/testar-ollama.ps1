@@ -15,11 +15,12 @@
     powershell -ExecutionPolicy Bypass -File scripts\testar-ollama.ps1 -Rapido      # so 12 casos
 #>
 param(
-  [string[]]$Modelos = @("qwen3:8b"),
+  [string[]]$Modelos = @("gemma4:e4b"),
   [string]$Url = "http://localhost:11434",
   [string]$Site = "https://curso-completo-de-redes-de-computad.vercel.app",
   [switch]$Rapido,
-  [switch]$SemPensar,   # envia think:false (mais rapido nos modelos que "pensam", como o qwen3)
+  [switch]$ComPensar,   # deixa o modelo "pensar" (mais lento); por omissao envia think:false, como o site
+  [switch]$SemPensar,   # mantido por compatibilidade: e o comportamento por omissao
   [switch]$SemDownload
 )
 
@@ -108,7 +109,7 @@ function Corrigir($modelo, $caso) {
     options = @{ temperature = 0 }
     messages = @(@{ role = "user"; content = ($linhas -join "`n") })
   }
-  if ($SemPensar) { $corpo.think = $false }
+  if (-not $ComPensar) { $corpo.think = $false }
   $json = $corpo | ConvertTo-Json -Depth 10
   $bytes = [System.Text.Encoding]::UTF8.GetBytes($json)
   $relogio = [System.Diagnostics.Stopwatch]::StartNew()

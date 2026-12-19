@@ -102,6 +102,20 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-siz
 .cartao.destaque { border-left: 4px solid var(--primaria); }
 .cartao.analogia { background: var(--curso-fundo); border-color: transparent; }
 .grelha-2 { display: grid; gap: 12px; }
+/* ---------- Aprofundamento do módulo ---------- */
+.passos-exemplo { padding-left: 22px; margin: 8px 0 12px; }
+.passos-exemplo li { margin-bottom: 6px; }
+.conclusao-exemplo { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--concluido-fundo); }
+.diagrama-texto {
+  margin: 0; padding: 12px; overflow-x: auto; border-radius: 10px;
+  background: var(--superficie-2); font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.78rem; line-height: 1.45; white-space: pre;
+}
+.cartao.atencao { background: var(--pendente-fundo); border-color: transparent; }
+.lista-atencao, .lista-resumo { padding-left: 20px; margin: 0; }
+.lista-atencao li, .lista-resumo li { margin-bottom: 6px; }
+.lista-atencao li::marker { content: "⚠ "; }
+
 .grelha-2 > .cartao { margin-bottom: 0; }
 
 .botao {

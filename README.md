@@ -27,6 +27,9 @@ Os dados estão em `src/data/`:
 
 - `curso.ts`: módulos, aulas, avaliações, laboratórios e próximos passos
 - `explicacoes.ts`: explicação de cada módulo
+- `aprofundar.ts`: exemplo prático resolvido, diagrama, pontos de atenção e resumo final de cada módulo
+
+As aulas completas, em Markdown, estão em `aulas/`.
 - `exercicios.ts` e `exercicios-modulos.ts`: exercícios de treino com dicas
 - `fluxos.ts`: fluxogramas definidos por dados
 - `flashcards.ts`: cartões de memorização

@@ -3,6 +3,7 @@ import { Cartao, Selo } from "../components/ui";
 import { laboratorios, modulos, pdus } from "../data/curso";
 import { useEstadoCurso } from "../lib/estadoCurso";
 import { explicacoes } from "../data/explicacoes";
+import { aprofundar } from "../data/aprofundar";
 import { conjuntos } from "../data/exercicios";
 import { flashcards } from "../data/flashcards";
 import { fluxosInfo } from "./Fluxos";
@@ -10,6 +11,7 @@ import { fluxosInfo } from "./Fluxos";
 export default function ModuloDetalhe({ numero, ir }: { numero: number; ir: (r: string) => void }) {
   const modulo = modulos.find((m) => m.numero === numero);
   const exp = explicacoes[numero];
+  const extra = aprofundar[numero];
   const [aberto, setAberto] = useState<number | null>(0);
   const { aulas: aulasModulo3 } = useEstadoCurso();
 
@@ -68,6 +70,46 @@ export default function ModuloDetalhe({ numero, ir }: { numero: number; ir: (r: 
           ))}
         </div>
       </section>
+
+      {extra && (
+        <>
+          <section>
+            <h2>Exemplo prático</h2>
+            <Cartao>
+              <h3>{extra.exemplo.titulo}</h3>
+              <p className="subtexto">{extra.exemplo.cenario}</p>
+              <ol className="passos-exemplo">
+                {extra.exemplo.passos.map((p) => <li key={p}>{p}</li>)}
+              </ol>
+              <p className="conclusao-exemplo"><strong>Conclusão:</strong> {extra.exemplo.conclusao}</p>
+            </Cartao>
+          </section>
+
+          <section>
+            <h2>Diagrama</h2>
+            <Cartao>
+              <h3>{extra.diagrama.titulo}</h3>
+              <pre className="diagrama-texto" tabIndex={0} aria-label={extra.diagrama.titulo}>{extra.diagrama.texto}</pre>
+            </Cartao>
+          </section>
+
+          <section>
+            <h2>Pontos de atenção</h2>
+            <Cartao className="atencao">
+              <ul className="lista-atencao">
+                {extra.pontosAtencao.map((p) => <li key={p}>{p}</li>)}
+              </ul>
+            </Cartao>
+          </section>
+
+          <Cartao className="destaque">
+            <h2>Resumo final</h2>
+            <ul className="lista-resumo">
+              {extra.resumoFinal.map((p) => <li key={p}>{p}</li>)}
+            </ul>
+          </Cartao>
+        </>
+      )}
 
       {(exp.fluxos?.length || conjuntosModulo.length || cartoesModulo) ? (
         <section>

@@ -1,6 +1,7 @@
 // Correção e explicações com IA (Claude).
 // A chave fica só no servidor: no Vercel, Settings → Environment Variables → ANTHROPIC_API_KEY.
-// Sem a chave, as objetivas continuam a ser corrigidas e as abertas mostram a resposta-modelo para autocorreção.
+// Sem a chave (custo zero), as objetivas são corrigidas por comparação e as abertas por palavras-chave (aproximado),
+// com a resposta-modelo e um texto para copiar para o chat do curso, onde se pode pedir uma correção a sério.
 //
 // POST { acao: "corrigir-teste", codigo, teste, perguntas, respostas, contexto }
 //      → corrige um teste de src/data/testes-ia.ts (objetivas por comparação, abertas pelo Claude)
@@ -80,7 +81,7 @@ const SOLUCOES: Record<string, SolucoesTeste> = {
       },
       a3: {
         modelo: "Junta várias funções: router (liga a rede de casa à Internet e faz NAT), switch (portas com cabo para a LAN), access point (Wi-Fi) e modem/ONT (converte o sinal da linha do operador). Muitas vezes também faz de servidor DHCP e de firewall.",
-        criterios: ["Router", "Switch", "Access point / Wi-Fi", "Modem ou ONT (pelo menos três das quatro funções; DHCP e firewall são extra)"],
+        criterios: ["Router", "Switch", "Access point / Wi-Fi", "Modem ou ONT (DHCP e firewall são extra)"],
       },
     },
   },
@@ -193,6 +194,67 @@ const SOLUCOES: Record<string, SolucoesTeste> = {
     },
   },
 };
+
+/* ---------- Correção automática sem IA (por palavras-chave) ---------- */
+// Para cada critério de cada pergunta aberta, as palavras que mostram que a ideia está na resposta.
+// Basta uma (comparação sem acentos, no início de palavra). "#2" no início: são precisas 2 palavras diferentes;
+// "&" no início: são precisas todas. É aproximado: serve para treino quando a IA não está ligada.
+const CHAVES: Record<string, string[][]> = {
+  "ia-m1/a1": [["liga", "comunic", "conect", "interlig"], ["partilh", "compartilh", "recurso"], ["#2", "impressora", "ficheiro", "arquivo", "internet", "aplica", "dados", "servidor", "scanner", "pasta"]],
+  "ia-m1/a2": [["cliente-servidor", "cliente servidor", "cliente/servidor", "servidor central"], ["centraliz", "central", "so sitio", "um sitio", "mesmo sitio", "num local"], ["permiss", "acesso", "segur", "control", "gest", "backup", "copia"]],
+  "ia-m1/a3": [["area", "distanc", "geograf", "pequen", "grande", "alcance", "local"], ["casa", "escritorio", "escola", "sala", "edificio", "empresa", "loja"], ["internet", "cidade", "paise", "sede", "filia", "operador", "continent"]],
+  "ia-m2/a1": [["simultan", "mesmo tempo", "ambos os sentidos ao", "dois sentidos ao"], ["um de cada vez", "um sentido de cada", "alternad", "cada vez", "so um"], ["telefon", "telemovel", "chamada", "walkie", "radio", "intercomunicador", "conversa"]],
+  "ia-m2/a2": [["fibra"], ["distanc", "100 m", "100m", "metros", "longe", "400"], ["interfer", "eletromagnet", "ruido", "motor", "luz", "imune"]],
+  "ia-m2/a3": [["router", "rotead", "encaminh", "nat"], ["switch", "comutador", "portas"], ["access point", "ponto de acesso", "wi-fi", "wifi", "sem fios", "wireless"], ["modem", "ont"]],
+  "ia-31/a1": [["divid", "separ", "partes", "modular", "simplific", "complex", "organiz"], ["#2", "interoper", "fabricante", "norma", "padr", "diagnost", "problema", "avaria", "ensin", "aprend", "independ", "compatib"]],
+  "ia-31/a2": [["fisica", "camada 1", "nivel 1", "layer 1"], ["luz", "luzes", "led", "cabo", "ipconfig", "desligad", "disconnected", "adaptador", "testador", "fich"]],
+  "ia-31/a3": [["porta", "aplica", "fim a fim", "ponta a ponta", "extremo"], ["segment", "divid", "entreg", "fiab", "confirm", "fluxo", "ordem"], ["&", "tcp", "udp"]],
+  "ia-32/a1": [["pratic", "real", "reais", "usado", "usa", "implement", "internet"], ["teoric", "referenc", "7 camadas", "sete camadas", "ensin", "didat", "detalh", "compar"]],
+  "ia-32/a2": [["ligacao", "conexao", "orientado", "handshake"], ["confirm", "fiab", "garant", "reenvi", "rapid", "leve", "velocid", "overhead", "perd"], ["web", "http", "email", "e-mail", "correio", "ficheiro", "ftp", "ssh", "pagina"], ["dns", "stream", "voz", "video", "jogo", "voip", "dhcp", "direto", "chamada"]],
+  "ia-32/a3": [["endere", "ip"], ["encaminh", "rote", "entre redes", "caminho", "destino"], ["ip"]],
+  "ia-33/a1": [["cabecalho", "header", "acrescent", "adiciona", "junta", "informac"], ["cima para baixo", "desce", "camada de baixo", "camada inferior", "camada seguinte", "passa", "cada camada"], ["carta", "envelope", "caixa", "embrulh", "encomenda", "embal", "correio", "matrioska", "boneca"]],
+  "ia-33/a2": [["mac", "camada 2", "trama", "ligacao de dados"], ["ip", "camada 3"], ["local", "cada rede", "cada salto", "ponta a ponta", "extremo", "final", "origem e destino"]],
+  "ia-33/a3": [["fisica", "bits", "camada 1", "sinal"], ["retir", "remov", "tira", "desencaps", "le o cabecalho", "analisa", "verifica"], ["&", "mac", "ip", "porta"], ["navegador", "browser", "aplica", "http", "pagina"]],
+  "ia-34/a1": [["tabela", "cache", "arp -a"], ["broadcast", "todos", "ff:ff", "difus"], ["respond", "resposta", "devolve", "unicast"], ["guard", "armazen", "regist", "cache", "tabela"]],
+  "ia-34/a2": [["regra", "norma", "padr", "linguagem comum", "acordo"], ["fabricante", "marca", "diferente", "interoper", "entend", "mesmo"]],
+  "ia-34/a3": [["mac", "camada 2", "tabela mac"], ["ip", "camada 3", "tabela de encaminhamento", "routing", "rota"]],
+  "ia-35/a1": [["parte de rede", "parte da rede", "porcao", "host", "anfitri", "separ", "distingu", "identific"], ["10.0.5", "20"], ["10.0.5.0"]],
+  "ia-35/a2": [["mascara", "compar", "/24", "aplica", "and"], ["diferent", "outra rede", "remot", "nao pertenc", "10.0.6.0", "nao e a mesma", "nao estao na mesma", "fora"], ["gateway", "router", "rotead", "porta de ligacao", "gw"]],
+  "ia-35/a3": [["rede", "primeiro", ".0", "identifica"], ["broadcast", "difus", "ultimo", ".255"], ["254", "256 - 2", "256-2", "2^8", "menos 2", "menos dois"]],
+};
+
+const normalizar = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+function tem(resposta: string, chave: string): boolean {
+  const k = normalizar(chave);
+  if (!/^[a-z0-9]/.test(k)) return resposta.includes(k);
+  const re = new RegExp(`(^|[^a-z0-9])${k.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}`);
+  return re.test(resposta);
+}
+
+function cumpre(resposta: string, chaves: string[]): boolean {
+  const [primeira, ...resto] = chaves;
+  if (primeira === "&") return resto.every((k) => tem(resposta, k));
+  const minimo = primeira?.startsWith("#") ? Number(primeira.slice(1)) : 1;
+  const lista = minimo > 1 || primeira?.startsWith("#") ? resto : chaves;
+  return lista.filter((k) => tem(resposta, k)).length >= minimo;
+}
+
+// Corrige uma resposta aberta comparando-a com os critérios. Devolve o estado e o que falta.
+function corrigirPorChaves(teste: string, q: string, resposta: string, s: SolucaoAberta) {
+  const chaves = CHAVES[`${teste}/${q}`];
+  if (!chaves) return null;
+  const r = normalizar(resposta);
+  const falta = s.criterios.filter((_, i) => !cumpre(r, chaves[i] ?? []));
+  const cumpridos = s.criterios.length - falta.length;
+  const estado = falta.length === 0 ? "certa" : cumpridos * 2 >= s.criterios.length ? "parcial" : "errada";
+  return {
+    estado,
+    pontos: estado === "certa" ? 1 : estado === "parcial" ? 0.5 : 0,
+    feedback: `Correção automática (aproximada): a tua resposta tem ${cumpridos} de ${s.criterios.length} ideias da resposta-modelo.`,
+    melhorar: falta.length ? `Falta: ${falta.join("; ")}.` : "",
+  };
+}
 
 /* ---------- Infraestrutura ---------- */
 
@@ -328,7 +390,7 @@ async function corrigirTeste(corpo: Record<string, unknown>, codigo: string) {
   for (const [q, s] of Object.entries(sol.abertas)) {
     const resposta = texto(respostas[q], 2000);
     if (!resposta) return json({ erro: "falta-responder", pergunta: q }, 400);
-    resultado[q] = { tipo: "aberta", estado: "sem-ia", pontos: 0, resposta, modelo: s.modelo, criterios: s.criterios };
+    resultado[q] = { tipo: "aberta", estado: "sem-ia", pontos: 0, resposta, modelo: s.modelo, criterios: s.criterios, ...corrigirPorChaves(testeId, q, resposta, s) };
     linhasAbertas.push(
       `<aberta id="${q}">\nPergunta: ${texto(perguntas[q]?.enunciado, 600)}\nResposta-modelo: ${s.modelo}\nCritérios: ${s.criterios.map((c) => `- ${c}`).join("\n")}\n<resposta_do_aluno>\n${resposta}\n</resposta_do_aluno>\n</aberta>`,
     );
@@ -366,7 +428,7 @@ async function corrigirTeste(corpo: Record<string, unknown>, codigo: string) {
   const contam = Object.values(resultado).filter((x) => x.estado !== "sem-ia");
   const pontos = contam.reduce((s, x) => s + (x.pontos as number), 0);
   return json({
-    resultado: { teste: testeId, ia, perguntas: resultado, pontos, total: contam.length, resumo, revisao, t: Date.now() },
+    resultado: { teste: testeId, ia, modo: ia ? "ia" : "automatica", perguntas: resultado, pontos, total: contam.length, resumo, revisao, t: Date.now() },
     semIa: !ia ? (iaLigada() ? "limite-ou-falha" : "desligada") : undefined,
   });
 }

@@ -7,7 +7,7 @@ Site do curso (React + TypeScript + Vite), em português europeu e pensado prime
 - **Fluxogramas dinâmicos:** 18 diagramas animados e interativos, pelo menos um por módulo (árvores de decisão, diagramas de sequência e percursos por cenários).
 - **Praticar:** exercícios de treino para os 16 módulos, com dicas progressivas e explicação após cada resposta. A ordem das perguntas e das opções é sorteada em cada sessão, e o teste aleatório sorteia 5 perguntas de um módulo ou de todos.
 - **Flashcards:** cartões de memorização para os 16 módulos, com progresso guardado no dispositivo.
-- **Testes com IA:** perguntas objetivas e de resposta aberta por aula (Módulos 1 e 2 e Aulas 3.1 a 3.5). O Claude corrige as respostas escritas, explica cada erro e sugere o que rever. Os testes das aulas com avaliação oficial só abrem depois de essa avaliação ser submetida.
+- **Testes com IA:** perguntas objetivas e de resposta aberta por aula (Módulos 1 e 2 e Aulas 3.1 a 3.5). As respostas escritas são corrigidas pelo Claude (se houver chave), por palavras-chave (grátis) ou pelo Ollama no PC do aluno (grátis). Os testes das aulas com avaliação oficial só abrem depois de essa avaliação ser submetida.
 - **Aprender com os erros:** depois de uma avaliação oficial, a IA explica cada resposta errada de forma personalizada.
 - **Revisão sugerida:** junta exercícios, avaliações e testes com IA para mostrar os temas mais fracos, com ligações para as explicações, fluxogramas, exercícios e flashcards. Opcionalmente, a IA monta um plano de revisão.
 
@@ -55,10 +55,19 @@ A função `api/ia.ts` chama o Claude (modelo `claude-opus-5-5`) a partir do ser
 
 Para a ligar: no Vercel, **Settings → Environment Variables**, criar `ANTHROPIC_API_KEY` com uma chave da [Claude Console](https://platform.claude.com/) e fazer **Redeploy**. Também precisa do Upstash Redis (já ligado), que guarda os limites de uso.
 
-- Sem a chave, o site continua a funcionar: as objetivas são corrigidas e as abertas mostram a resposta-modelo e os critérios para autocorreção.
+- **Sem a chave (custo zero)**, o site corrige tudo na mesma: as objetivas pela base de respostas e as abertas por palavras-chave (`CHAVES` em `api/ia.ts`, aproximado), mostrando o que falta. Há ainda duas opções grátis para uma correção completa:
+  - **Chat do curso:** um botão copia as respostas, os critérios e o pedido de correção para colar no chat do curso.
+  - **Ollama:** quem tiver o Ollama no PC corrige as abertas com um modelo local (ex.: `ollama pull qwen3:8b`). O navegador fala diretamente com `http://localhost:11434`; é preciso definir `OLLAMA_ORIGINS` com o endereço do site antes de abrir o Ollama.
 - Limites para controlar custos: 25 pedidos por dia por código de sincronização e 300 por dia no total (em `api/ia.ts`).
 - As explicações das avaliações oficiais ficam guardadas no Redis: pedir outra vez não volta a gastar.
 - Enunciados em `src/data/testes-ia.ts`; soluções (opção certa, resposta-modelo e critérios) em `api/ia.ts`. Os ids têm de coincidir.
+
+## Ollama: instalação e teste (Windows)
+
+1. Instalar: `winget install Ollama.Ollama` (ou o instalador de https://ollama.com/download). Fica a correr junto ao relógio.
+2. Modelo recomendado: `ollama pull qwen3:8b` (5,2 GB; bom em português; precisa de ~8 GB de memória de vídeo ou 16 GB de RAM). Alternativas: `gemma4:e4b` (mais leve) e `qwen3:14b` (melhor, precisa de 12 GB de memória de vídeo).
+3. Permitir o site: fechar o Ollama (ícone junto ao relógio → Quit), correr `setx OLLAMA_ORIGINS "https://curso-completo-de-redes-de-computad.vercel.app"` e abrir o Ollama outra vez.
+4. Testar: na pasta do repositório, `powershell -ExecutionPolicy Bypass -File scripts\testar-ollama.ps1` (ou `-Modelos qwen3:8b,gemma4:e4b` para comparar). O agente de teste verifica a instalação e a permissão, corrige 50 respostas com resultado conhecido (`scripts/ollama-casos.json`) e grava `relatorio-ollama.md` com o acerto e o tempo de cada modelo.
 
 ## Publicação
 

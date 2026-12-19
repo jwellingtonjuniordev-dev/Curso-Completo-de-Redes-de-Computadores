@@ -616,7 +616,7 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
 .estado-resposta.sem-ia { background: var(--iniciar-fundo); color: var(--iniciar); }
 .resposta-aluno { margin: 6px 0 10px; padding: 8px 12px; border-left: 3px solid var(--borda); color: var(--suave); white-space: pre-wrap; }
 .feedback-ia { background: var(--curso-fundo); border-radius: 10px; padding: 10px 12px; }
-.feedback-ia::before { content: "IA · "; font-weight: 800; color: var(--primaria); }
+.feedback-ia::before { content: attr(data-origem) " · "; font-weight: 800; color: var(--primaria); }
 .modelo summary { cursor: pointer; font-weight: 600; color: var(--primaria); }
 .modelo ul { margin: 6px 0 0; padding-left: 20px; }
 .lista-revisao { margin: 6px 0 12px; padding-left: 20px; }
@@ -630,3 +630,5 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
 .cartao-avaliacoes.ia { background: var(--superficie); color: var(--texto); border: 1px solid var(--primaria); }
 .cartao-avaliacoes.ia .atalho-tipo { color: var(--primaria); }
 .cartao-avaliacoes.ia .seta { color: var(--primaria); }
+.ollama { margin-top: 14px; }
+.ollama .campo input { font-family: inherit; letter-spacing: 0; font-size: 0.95rem; }

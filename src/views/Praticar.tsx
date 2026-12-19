@@ -160,7 +160,6 @@ export default function Praticar({ conjuntoId, extra, ir }: { conjuntoId?: strin
     };
     return (
       <div className="vista">
-        <button className="voltar" onClick={() => ir("praticar")}>‹ Praticar</button>
         <h1>Teste aleatório</h1>
         <p className="subtexto">
           {Math.min(TAMANHO_TESTE, banco.length)} perguntas sorteadas {m ? `do Módulo ${m}` : "de todos os módulos"}, com as opções baralhadas. Objetivo: 80% ou mais, como nas avaliações.
@@ -173,7 +172,6 @@ export default function Praticar({ conjuntoId, extra, ir }: { conjuntoId?: strin
   if (conjunto) {
     return (
       <div className="vista">
-        <button className="voltar" onClick={() => ir("praticar")}>‹ Praticar</button>
         <h1>{conjunto.titulo}</h1>
         <p className="subtexto">{conjunto.descricao}</p>
         <Sessao
@@ -187,8 +185,9 @@ export default function Praticar({ conjuntoId, extra, ir }: { conjuntoId?: strin
     );
   }
 
-  const preparacao = conjuntos.filter((c) => c.preparaAvaliacao);
-  const revisao = conjuntos.filter((c) => !c.preparaAvaliacao);
+  const porModulo = modulos
+    .map((md) => ({ md, itens: conjuntos.filter((c) => c.modulo === md.numero) }))
+    .filter((g) => g.itens.length);
 
   const Lista = ({ itens }: { itens: ConjuntoExercicios[] }) => (
     <div className="lista-conjuntos">
@@ -198,7 +197,7 @@ export default function Praticar({ conjuntoId, extra, ir }: { conjuntoId?: strin
         return (
           <button key={c.id} className="conjunto" onClick={() => ir(`praticar/${c.id}`)}>
             <span className="conjunto-corpo">
-              <span className="atalho-tipo">Módulo {c.modulo} · {c.exercicios.length} perguntas</span>
+              <span className="atalho-tipo">{c.preparaAvaliacao ? `Aula ${c.preparaAvaliacao} · ` : ""}{c.exercicios.length} perguntas</span>
               <strong>{c.titulo}</strong>
               <small>{c.descricao}</small>
               {pct !== null && <span className="melhor">Melhor: {melhor}/{c.exercicios.length} ({pct}%)</span>}
@@ -213,23 +212,19 @@ export default function Praticar({ conjuntoId, extra, ir }: { conjuntoId?: strin
   return (
     <div className="vista">
       <h1>Praticar</h1>
-      <p className="subtexto">Exercícios de treino com dicas. Pede uma dica quando precisares: cada uma aponta o método, nunca a resposta. Em cada sessão, a ordem das perguntas e das opções é sorteada. Estes exercícios não são as avaliações.</p>
-      <button className="cartao-avaliacoes" onClick={() => ir("avaliacoes")}>
-        <span>
-          <span className="atalho-tipo">Oficial</span>
-          <strong>Avaliações das aulas</strong>
-          <small>3.2 (recuperação), 3.4 (verificação), 3.5 e exercícios de consolidação da 3.5. Corrigidas no servidor e registadas no teu progresso.</small>
-        </span>
-        <span className="seta" aria-hidden="true">›</span>
-      </button>
-      <button className="cartao-avaliacoes ia" onClick={() => ir("testes-ia")}>
-        <span>
-          <span className="atalho-tipo">Novo · corrigido por IA</span>
-          <strong>Testes com IA e revisão sugerida</strong>
-          <small>Perguntas abertas e de escolha múltipla por aula. A IA corrige o que escreves, explica cada erro e diz-te o que rever.</small>
-        </span>
-        <span className="seta" aria-hidden="true">›</span>
-      </button>
+      <p className="subtexto">Treino livre, sem contar para a nota. Erra à vontade: cada dica aponta o método, nunca a resposta, e no fim de cada pergunta há uma explicação. As avaliações oficiais estão no separador Avaliações.</p>
+      <div className="grelha-atalhos">
+        <button className="atalho-grande" onClick={() => ir("cartoes")}>
+          <span className="atalho-icone" aria-hidden="true">🃏</span>
+          <strong>Flashcards</strong>
+          <small>Memorizar conceitos</small>
+        </button>
+        <button className="atalho-grande" onClick={() => ir("fluxos")}>
+          <span className="atalho-icone" aria-hidden="true">🔀</span>
+          <strong>Fluxogramas</strong>
+          <small>Processos animados</small>
+        </button>
+      </div>
       <Cartao className="destaque teste-aleatorio">
         <h2>Teste aleatório</h2>
         <p className="subtexto">{TAMANHO_TESTE} perguntas sorteadas do banco de {todasAsPerguntas.length}, no formato das avaliações. Cada teste é diferente.</p>
@@ -244,10 +239,13 @@ export default function Praticar({ conjuntoId, extra, ir }: { conjuntoId?: strin
         </label>
         <button className="botao largo" onClick={() => ir(`praticar/aleatorio/${moduloTeste}`)}>Sortear perguntas</button>
       </Cartao>
-      <h2>Preparar as avaliações pendentes</h2>
-      <Lista itens={preparacao} />
-      <h2>Revisão</h2>
-      <Lista itens={revisao} />
+      <h2>Exercícios por módulo</h2>
+      {porModulo.map(({ md, itens }) => (
+        <section key={md.numero} className="grupo-fluxos">
+          <h3><span className="grupo-num">M{md.numero}</span> {md.titulo}</h3>
+          <Lista itens={itens} />
+        </section>
+      ))}
     </div>
   );
 }

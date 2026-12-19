@@ -267,7 +267,6 @@ export default function Avaliacoes({ id, ir }: { id?: string; ir: (r: string) =>
     const ativa = estado.ativas[a.id];
     return (
       <div className="vista">
-        <button className="voltar" onClick={() => ir("avaliacoes")}>‹ Avaliações</button>
         <p className="sobretitulo">Módulo {a.modulo} · Aula {a.aula}</p>
         <h1>{a.titulo}</h1>
         <p className="subtexto">{a.descricao}</p>
@@ -306,11 +305,19 @@ export default function Avaliacoes({ id, ir }: { id?: string; ir: (r: string) =>
 
   return (
     <div className="vista">
-      <button className="voltar" onClick={() => ir("praticar")}>‹ Praticar</button>
-      <h1>Avaliações oficiais</h1>
+      <h1>Avaliações</h1>
       <p className="subtexto">
-        As avaliações das aulas, feitas aqui e corrigidas pelo servidor. O resultado fica no teu progresso e sincronizado entre dispositivos.
+        Aqui medes o que aprendeste. As <strong>avaliações oficiais</strong> fecham cada aula (objetivo: {MINIMO}% ou mais) e só se fazem uma vez. Os <strong>testes com IA</strong> podes repetir quando quiseres para treinar respostas escritas.
       </p>
+      <button className="cartao-avaliacoes ia" onClick={() => ir("testes-ia")}>
+        <span>
+          <span className="atalho-tipo">Treino · corrigido por IA</span>
+          <strong>Testes com IA e revisão sugerida</strong>
+          <small>Perguntas abertas e de escolha múltipla por módulo e por aula. A IA corrige o que escreves, explica cada erro e diz-te o que rever.</small>
+        </span>
+        <span className="seta" aria-hidden="true">›</span>
+      </button>
+      <h2>Avaliações oficiais das aulas</h2>
       {!sync.codigo && (
         <button className="aviso-sync" onClick={() => ir("sincronizar")}>
           Para fazer avaliações precisas de um código de sincronização. Toca para criar ou ligar o teu →

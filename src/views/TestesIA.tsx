@@ -283,7 +283,7 @@ function Resultado({ t, r, aoRepetir, aoAtualizar, ir }: { t: TesteIA; r: Result
             ))}
           </ul>
           <div className="atalhos">
-            <button className="atalho" onClick={() => ir(`modulos/${t.modulo}`)}>Explicação do Módulo {t.modulo}</button>
+            <button className="atalho" onClick={() => ir(`curso/${t.modulo}/explicacao`)}>Explicação do Módulo {t.modulo}</button>
             <button className="atalho" onClick={() => ir(`cartoes/${t.modulo}`)}>Flashcards do Módulo {t.modulo}</button>
           </div>
         </Cartao>
@@ -429,7 +429,6 @@ export default function TestesIA({ id, ir }: { id?: string; ir: (r: string) => v
     const falta = bloqueio(t);
     return (
       <div className="vista">
-        <button className="voltar" onClick={() => ir("testes-ia")}>‹ Testes com IA</button>
         <p className="sobretitulo">Módulo {t.modulo}{t.aula ? ` · Aula ${t.aula}` : ""}</p>
         <h1>{t.titulo}</h1>
         <p className="subtexto">{t.descricao}</p>
@@ -476,7 +475,6 @@ export default function TestesIA({ id, ir }: { id?: string; ir: (r: string) => v
   const porModulo = [...new Set(testesIA.map((x) => x.modulo))];
   return (
     <div className="vista">
-      <button className="voltar" onClick={() => ir("praticar")}>‹ Praticar</button>
       <h1>Testes com IA</h1>
       <p className="subtexto">
         Perguntas de escolha múltipla e de resposta aberta, por aula. A IA corrige as respostas escritas, explica cada erro e sugere o que rever com base nas tuas dificuldades.

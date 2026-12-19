@@ -57,7 +57,7 @@ Para a ligar: no Vercel, **Settings → Environment Variables**, criar `ANTHROPI
 
 - **Sem a chave (custo zero)**, o site corrige tudo na mesma: as objetivas pela base de respostas e as abertas por palavras-chave (`CHAVES` em `api/ia.ts`, aproximado), mostrando o que falta. Há ainda duas opções grátis para uma correção completa:
   - **Chat do curso:** um botão copia as respostas, os critérios e o pedido de correção para colar no chat do curso.
-  - **Ollama:** quem tiver o Ollama no PC corrige as abertas com um modelo local (ex.: `ollama pull qwen3:8b`). O navegador fala diretamente com `http://localhost:11434`; é preciso definir `OLLAMA_ORIGINS` com o endereço do site antes de abrir o Ollama.
+  - **Ollama:** quem tiver o Ollama no PC corrige as abertas com um modelo local (ex.: `ollama pull gemma4:e4b`). O navegador fala diretamente com `http://localhost:11434`; é preciso definir `OLLAMA_ORIGINS` com o endereço do site antes de abrir o Ollama.
 - Limites para controlar custos: 25 pedidos por dia por código de sincronização e 300 por dia no total (em `api/ia.ts`).
 - As explicações das avaliações oficiais ficam guardadas no Redis: pedir outra vez não volta a gastar.
 - Enunciados em `src/data/testes-ia.ts`; soluções (opção certa, resposta-modelo e critérios) em `api/ia.ts`. Os ids têm de coincidir.
@@ -65,9 +65,9 @@ Para a ligar: no Vercel, **Settings → Environment Variables**, criar `ANTHROPI
 ## Ollama: instalação e teste (Windows)
 
 1. Instalar: `winget install Ollama.Ollama` (ou o instalador de https://ollama.com/download). Fica a correr junto ao relógio.
-2. Modelo recomendado: `ollama pull qwen3:8b` (5,2 GB; bom em português; precisa de ~8 GB de memória de vídeo ou 16 GB de RAM). Alternativas: `gemma4:e4b` (mais leve) e `qwen3:14b` (melhor, precisa de 12 GB de memória de vídeo).
+2. Modelo recomendado: `ollama pull gemma4:e4b`. Nos testes reais (19/12/2026) acertou 12/12 com ~15 s por resposta sem "pensar"; o `qwen3:8b` acertou 90% mas demorou ~95 s por resposta. O site envia `think: false` (sem raciocínio) para ser rápido.
 3. Permitir o site: fechar o Ollama (ícone junto ao relógio → Quit), correr `setx OLLAMA_ORIGINS "https://curso-completo-de-redes-de-computad.vercel.app"` e abrir o Ollama outra vez.
-4. Testar: na pasta do repositório, `powershell -ExecutionPolicy Bypass -File scripts\testar-ollama.ps1` (ou `-Modelos qwen3:8b,gemma4:e4b` para comparar). O agente de teste verifica a instalação e a permissão, corrige 50 respostas com resultado conhecido (`scripts/ollama-casos.json`) e grava `relatorio-ollama.md` com o acerto e o tempo de cada modelo.
+4. Testar: na pasta do repositório, `powershell -ExecutionPolicy Bypass -File scripts\testar-ollama.ps1` (ou `-Modelos gemma4:e4b,qwen3:8b` para comparar). O agente de teste verifica a instalação e a permissão, corrige 50 respostas com resultado conhecido (`scripts/ollama-casos.json`) e grava `relatorio-ollama.md` com o acerto e o tempo de cada modelo.
 
 ## Publicação
 
